@@ -722,38 +722,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 496924, guid: 653c97bd88b4b084d87714542c43ee5a, type: 3}
   m_PrefabInstance: {fileID: 549273406}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &556442062 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5438816125113432786, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
-  m_PrefabInstance: {fileID: 1035071955233439765}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &556442072 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
   m_PrefabInstance: {fileID: 1035071955233439765}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &556442073
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 556442062}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: d288a0e4a2d923b46898986e979da643, type: 3}
-  m_Controller: {fileID: 9100000, guid: 1a6ab50ee4d99914cae4bfe91cfa1730, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &611146706
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4257,18 +4230,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2440989611401603314, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
-      propertyPath: m_Speed
-      value: 5.66
-      objectReference: {fileID: 0}
-    - target: {fileID: 2440989611401603314, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
-      propertyPath: m_Acceleration
-      value: 56
-      objectReference: {fileID: 0}
-    - target: {fileID: 2440989611401603314, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
-      propertyPath: m_AngularSpeed
-      value: 5666
-      objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4309,14 +4270,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5220152337277331468, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5220152337277331468, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
-      propertyPath: m_ApplyRootMotion
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5327442175548060519, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: target
       value: 
@@ -4328,10 +4281,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5438816125113432786, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 556442073}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
 --- !u!1001 &8277048075561404416
 PrefabInstance:
