@@ -722,11 +722,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 496924, guid: 653c97bd88b4b084d87714542c43ee5a, type: 3}
   m_PrefabInstance: {fileID: 549273406}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &556442062 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5438816125113432786, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+  m_PrefabInstance: {fileID: 1035071955233439765}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &556442072 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
   m_PrefabInstance: {fileID: 1035071955233439765}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &556442075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 556442062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d10995376d9f194195ed83c033cf9ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.Fighter
 --- !u!1001 &611146706
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4395,7 +4412,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5438816125113432786, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 556442075}
   m_SourcePrefab: {fileID: 100100000, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
 --- !u!1001 &8277048075561404416
 PrefabInstance:
