@@ -1,4 +1,4 @@
-using RPG.Combat;
+using RPG.Core;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -6,8 +6,8 @@ namespace RPG.Movement
 {
     [RequireComponent(typeof(NavMeshAgent))]
     [RequireComponent(typeof(Animator))]
-    [RequireComponent(typeof(Fighter))]
-    public class Mover : MonoBehaviour
+    [RequireComponent(typeof(ActionScheduler))]
+    public class Mover : MonoBehaviour, IAction
     {
         private static readonly int ForwardSpeedHash = Animator.StringToHash("forwardSpeed");
         [SerializeField] Transform target;
@@ -26,7 +26,7 @@ namespace RPG.Movement
 
         public void StartMoveAction(Vector3 destination)
         {
-            GetComponent<Fighter>().Cancel();
+            GetComponent<ActionScheduler>().StartAction(this);
             MoveTo(destination);
         }
 
@@ -36,9 +36,9 @@ namespace RPG.Movement
             navMeshAgent.isStopped = false;
         }
 
-        public void Stop()
+        public void Cancel()
         {
-            navMeshAgent.isStopped = true;
+            navMeshAgent.isStopped = true;            
         }
 
 

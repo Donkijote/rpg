@@ -1,10 +1,12 @@
+using RPG.Core;
 using RPG.Movement;
 using UnityEngine;
 
 namespace RPG.Combat
 {
     [RequireComponent(typeof(Mover))]
-    public class Fighter : MonoBehaviour
+    [RequireComponent(typeof(ActionScheduler))]
+    public class Fighter : MonoBehaviour, IAction
     {
         [SerializeField] float weaponRange = 2f;
         Transform target;
@@ -25,7 +27,7 @@ namespace RPG.Combat
             }
             else
             {
-                mover.Stop();
+                mover.Cancel();
             }
         }
 
@@ -36,6 +38,7 @@ namespace RPG.Combat
 
         public void Attack(GameObject combatTarget)
         {
+            GetComponent<ActionScheduler>().StartAction(this);
             target = combatTarget.transform;
         }
 
