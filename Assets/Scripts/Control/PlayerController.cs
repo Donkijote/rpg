@@ -40,7 +40,7 @@ namespace RPG.Control
 
                 if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.leftButton.isPressed)
                 {
-                    GetComponent<Mover>().MoveTo(hit.point);
+                    GetComponent<Mover>().StartMoveAction(hit.point);
                 }
                 return true;
             }

@@ -722,28 +722,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 496924, guid: 653c97bd88b4b084d87714542c43ee5a, type: 3}
   m_PrefabInstance: {fileID: 549273406}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &556442062 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5438816125113432786, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
-  m_PrefabInstance: {fileID: 1035071955233439765}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &556442072 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
   m_PrefabInstance: {fileID: 1035071955233439765}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &556442075
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 556442062}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d10995376d9f194195ed83c033cf9ce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.Fighter
 --- !u!1001 &611146706
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3073,7 +3056,7 @@ Transform:
   m_GameObject: {fileID: 1780821650}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.343, y: 0.318, z: 0.03011}
+  m_LocalPosition: {x: -2.343, y: 0.318, z: 6.106}
   m_LocalScale: {x: 1, y: 0.31371203, z: 1.1229777}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4384,7 +4367,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 4.21
       objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4425,10 +4408,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5438816125113432786, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 556442075}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
 --- !u!1001 &8277048075561404416
 PrefabInstance:
