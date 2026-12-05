@@ -11,23 +11,13 @@ public class Mover : MonoBehaviour
 
     // Update is called once per frame
     void Update()
-    {
-        if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.leftButton.isPressed)
-        {
-            MoveToCursor();   
-        }
-
+    {      
         UpdateAnimator();
     }
 
-    private void MoveToCursor()
+    public void MoveTo(Vector3 destination)
     {
-        Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-        
-        if (Physics.Raycast(ray, out RaycastHit hit))
-        {
-            GetComponent<NavMeshAgent>().destination = hit.point;
-        }
+        GetComponent<NavMeshAgent>().destination = destination;
     }
 
     private void UpdateAnimator()
