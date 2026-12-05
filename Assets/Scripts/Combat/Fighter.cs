@@ -6,11 +6,15 @@ namespace RPG.Combat
 {
     [RequireComponent(typeof(Mover))]
     [RequireComponent(typeof(ActionScheduler))]
+    [RequireComponent(typeof(Animator))]
     public class Fighter : MonoBehaviour, IAction
     {
+        private static readonly int AttackHash = Animator.StringToHash("attack");
         [SerializeField] float weaponRange = 2f;
+        [SerializeField] float timeBetweenAttacks = 1f;
         Transform target;
         Mover mover;
+        float timeSinceLastAttack = 0;
 
         private void Start()
         {
@@ -19,6 +23,8 @@ namespace RPG.Combat
 
         private void Update()
         {
+            timeSinceLastAttack += Time.deltaTime;
+
             if (target == null) return;
 
             if (!GetIsInRage())
@@ -28,7 +34,23 @@ namespace RPG.Combat
             else
             {
                 mover.Cancel();
+                AttackBehaviour();
             }
+        }
+
+        private void AttackBehaviour()
+        {
+            if(timeSinceLastAttack > timeBetweenAttacks)
+            {
+                GetComponent<Animator>().SetTrigger(AttackHash);
+                timeSinceLastAttack = 0;
+            }
+        }
+
+        // Animation Event
+        private void Hit()
+        {
+
         }
 
         private bool GetIsInRage()
