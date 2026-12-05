@@ -1,25 +1,29 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using RPG.Movement;
 
-[RequireComponent(typeof(Mover))]
-public class PlayerController : MonoBehaviour
+namespace RPG.Control
 {
-
-    void Update()
+    [RequireComponent(typeof(Mover))]
+    public class PlayerController : MonoBehaviour
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.leftButton.isPressed)
+
+        void Update()
         {
-            MoveToCursor();
+            if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.leftButton.isPressed)
+            {
+                MoveToCursor();
+            }
         }
-    }
 
-    private void MoveToCursor()
-    {
-        Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-
-        if (Physics.Raycast(ray, out RaycastHit hit))
+        private void MoveToCursor()
         {
-            GetComponent<Mover>().MoveTo(hit.point);
+            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+            if (Physics.Raycast(ray, out RaycastHit hit))
+            {
+                GetComponent<Mover>().MoveTo(hit.point);
+            }
         }
     }
 }
