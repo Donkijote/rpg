@@ -13,11 +13,11 @@ namespace RPG.Control
 
         void Update()
         {
-            IntereactWithCombat(); 
-            InteractWithMovement();
+            if(IntereactWithCombat()) return; 
+            if (InteractWithMovement()) return;
         }
 
-        private void IntereactWithCombat()
+        private bool IntereactWithCombat()
         {
             RaycastHit[] hits = Physics.RaycastAll(GetRay());
 
@@ -28,25 +28,24 @@ namespace RPG.Control
                 {
                     GetComponent<Fighter>().Attack(target.gameObject);
                 }
+                return true;
             }
+            return false;
         }
 
-        private void InteractWithMovement()
+        private bool InteractWithMovement()
         {
-            if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.leftButton.isPressed)
-            {
-                MoveToCursor();
-            }
-        }
-
-        private void MoveToCursor()
-        {
-
             if (Physics.Raycast(GetRay(), out RaycastHit hit))
-            {
-                GetComponent<Mover>().MoveTo(hit.point);
+            {                
+
+                if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.leftButton.isPressed)
+                {
+                    GetComponent<Mover>().MoveTo(hit.point);
+                }
+                return true;
             }
-        }
+            return false;
+        }    
 
         private static Ray GetRay()
         {
