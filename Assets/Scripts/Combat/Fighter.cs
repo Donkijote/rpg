@@ -12,6 +12,7 @@ namespace RPG.Combat
         private static readonly int AttackHash = Animator.StringToHash("attack");
         [SerializeField] float weaponRange = 2f;
         [SerializeField] float timeBetweenAttacks = 1f;
+        [SerializeField] float weaponDamage = 10f;
         Transform target;
         Mover mover;
         float timeSinceLastAttack = 0;
@@ -43,14 +44,15 @@ namespace RPG.Combat
             if(timeSinceLastAttack > timeBetweenAttacks)
             {
                 GetComponent<Animator>().SetTrigger(AttackHash);
-                timeSinceLastAttack = 0;
+                timeSinceLastAttack = 0;              
             }
         }
 
         // Animation Event
         private void Hit()
         {
-
+            Health targetHealth = target.GetComponent<Health>();
+            targetHealth.TakeDamage(weaponDamage);
         }
 
         private bool GetIsInRage()
