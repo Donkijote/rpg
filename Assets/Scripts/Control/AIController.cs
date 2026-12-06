@@ -3,6 +3,7 @@ using RPG.Core;
 using RPG.Movement;
 using System;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace RPG.Control
 {
@@ -15,6 +16,7 @@ namespace RPG.Control
         [SerializeField] float chaseDistance = 5f;
         [SerializeField] float suspiciousTime = 5f;
         [SerializeField] float waypointTolerance = 1f;
+        [SerializeField] float waypointDwellTime = 3f;
         [SerializeField] PatrolPath patrolPath;
 
         Fighter fighter;
@@ -24,7 +26,10 @@ namespace RPG.Control
 
         Vector3 guardPosition;
         float timeSinceLastSawPlayer = Mathf.Infinity;
+        float timeSinceArrivedAtWaypoint = Mathf.Infinity;
         int currentWaypointIndex = 0;
+        float defaultSpeed;
+        const float patrolPathSpeed = 1.5f;
 
         private void Start()
         {
@@ -33,42 +38,61 @@ namespace RPG.Control
             health = GetComponent<Health>();
             mover = GetComponent<Mover>();
             guardPosition = transform.position;
+            defaultSpeed = transform.GetComponent<NavMeshAgent>().speed;
         }
 
         private void Update()
-        {            
-            if(health.IsDead()) return;
+        {
+            if (health.IsDead()) return;
 
             if (IsInAttackRange() && fighter.CanAttack(player))
             {
-                timeSinceLastSawPlayer = 0;
-                fighter.Attack(player);
+                AttackBehaviour();
             }
             else if (timeSinceLastSawPlayer < suspiciousTime)
-            { 
+            {
                 GetComponent<ActionScheduler>().CancelCurrentAction();
             }
             else
             {
                 PatrolBehaviour();
             }
+
+            UpdateTimers();
+        }
+
+        private void AttackBehaviour()
+        {
+            timeSinceLastSawPlayer = 0;
+            transform.GetComponent<NavMeshAgent>().speed = defaultSpeed;
+            fighter.Attack(player);
+        }
+
+        private void UpdateTimers()
+        {
             timeSinceLastSawPlayer += Time.deltaTime;
+            timeSinceArrivedAtWaypoint += Time.deltaTime;
         }
 
         private void PatrolBehaviour()
         {
             Vector3 nextPosition = guardPosition;
+            transform.GetComponent<NavMeshAgent>().speed = patrolPathSpeed;
 
-            if(patrolPath != null)
+            if (patrolPath != null)
             {
                 if(AtWaypoint())
                 {
+                    timeSinceArrivedAtWaypoint = 0;
                     CycleWaypoint();
                 }
                 nextPosition = GetCurrentWaypoint();
             }
 
-            mover.StartMoveAction(nextPosition);
+            if (timeSinceArrivedAtWaypoint > waypointDwellTime)
+            {
+                mover.StartMoveAction(nextPosition);                
+            }            
         }
 
         private Vector3 GetCurrentWaypoint()
