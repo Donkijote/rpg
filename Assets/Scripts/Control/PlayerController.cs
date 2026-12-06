@@ -23,10 +23,10 @@ namespace RPG.Control
             foreach (RaycastHit hit in hits)
             {
                 if (!hit.transform.TryGetComponent<CombatTarget>(out CombatTarget target)) continue;
-                if (!GetComponent<Fighter>().CanAttack(target)) continue;
+                if (!GetComponent<Fighter>().CanAttack(target.gameObject)) continue;
                 if (Mouse.current.leftButton.wasPressedThisFrame)
                 {
-                    GetComponent<Fighter>().Attack(target);
+                    GetComponent<Fighter>().Attack(target.gameObject);
                 }
                 return true;
             }

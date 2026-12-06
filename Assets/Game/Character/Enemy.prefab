@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2440989611401603314, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: m_Speed
+      value: 4.66
+      objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.278314
@@ -18,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.4746165
+      value: 6.91
       objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalRotation.w
@@ -74,6 +78,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5438816125113432786, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2380916896084009263}
+    - targetCorrespondingSourceObject: {fileID: 5438816125113432786, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8667499980304885654}
   m_SourcePrefab: {fileID: 100100000, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
 --- !u!1 &2428369139406391626 stripped
 GameObject:
@@ -115,6 +122,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db8d154aa770bd242add2f9d9c921f3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.CombatTarget
+--- !u!114 &8667499980304885654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2428369139406391626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d196ec0ca5ec1c459323c1e928295d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.Control.AIController
+  chaseDistance: 5
 --- !u!4 &3350285530289955693 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
