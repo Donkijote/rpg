@@ -9,17 +9,23 @@ namespace RPG.Combat
     [RequireComponent(typeof(Animator))]
     public class Fighter : MonoBehaviour, IAction
     {
+        private static readonly int StopAttackHash = Animator.StringToHash("stopAttack");
         private static readonly int AttackHash = Animator.StringToHash("attack");
+
         [SerializeField] float weaponRange = 2f;
         [SerializeField] float timeBetweenAttacks = 1f;
         [SerializeField] float weaponDamage = 10f;
-        Transform target;
+
+        Health target;
         Mover mover;
+        Animator animator;
+
         float timeSinceLastAttack = 0;
 
         private void Start()
         {
             mover = GetComponent<Mover>();
+            animator = GetComponent<Animator>();
         }
 
         private void Update()
@@ -27,10 +33,15 @@ namespace RPG.Combat
             timeSinceLastAttack += Time.deltaTime;
 
             if (target == null) return;
+            if (target.IsDead())
+            {
+                target = null;
+                return;
+            }
 
             if (!GetIsInRage())
             {
-                mover.MoveTo(target.position);
+                mover.MoveTo(target.transform.position);
             }
             else
             {
@@ -43,31 +54,31 @@ namespace RPG.Combat
         {
             if(timeSinceLastAttack > timeBetweenAttacks)
             {
-                GetComponent<Animator>().SetTrigger(AttackHash);
+                animator.SetTrigger(AttackHash);
                 timeSinceLastAttack = 0;              
             }
         }
 
         // Animation Event
         private void Hit()
-        {
-            Health targetHealth = target.GetComponent<Health>();
-            targetHealth.TakeDamage(weaponDamage);
+        {            
+            target.TakeDamage(weaponDamage);
         }
 
         private bool GetIsInRage()
         {
-            return Vector3.Distance(transform.position, target.position) < weaponRange;
+            return Vector3.Distance(transform.position, target.transform.position) < weaponRange;
         }
 
         public void Attack(GameObject combatTarget)
         {
             GetComponent<ActionScheduler>().StartAction(this);
-            target = combatTarget.transform;
+            target = combatTarget.GetComponent<Health>();
         }
 
         public void Cancel()
         {
+            animator.SetTrigger(StopAttackHash);
             target = null;
         }
     }

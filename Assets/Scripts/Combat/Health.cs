@@ -2,17 +2,22 @@ using UnityEngine;
 
 namespace RPG.Combat
 {
+    [RequireComponent(typeof(Animator))]
     public class Health : MonoBehaviour
     {
-        [SerializeField] float health = 100f;
+        private static readonly int DieHash = Animator.StringToHash("die");
+
+        [SerializeField] float healthPoints = 100f;
+
+        bool isDead = false;
 
         public bool IsDead()
         {
-            return health <= 0;
+            return healthPoints <= 0;
         }
         public void TakeDamage(float damage)
         {
-            health = Mathf.Max(health - damage, 0);
+            healthPoints = Mathf.Max(healthPoints - damage, 0);
             if (IsDead())
             {
                 Die();
@@ -20,8 +25,9 @@ namespace RPG.Combat
         }
         private void Die()
         {
-            // Handle death logic here (e.g., play animation, disable components, etc.)
-            Debug.Log($"{gameObject.name} has died.");
+            if(isDead) return;
+            isDead = true;
+            GetComponent<Animator>().SetTrigger(DieHash);
         }
     }
 }
