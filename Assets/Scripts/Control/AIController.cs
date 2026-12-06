@@ -1,4 +1,6 @@
+using RPG.C;
 using RPG.Combat;
+using RPG.Core;
 using RPG.Movement;
 using UnityEngine;
 
@@ -11,15 +13,19 @@ namespace RPG.Control
 
         Fighter fighter;
         GameObject player;
+        Health health;
 
         private void Start()
         {
             fighter = GetComponent<Fighter>();
             player = GameObject.FindWithTag("Player");
+            health = player.GetComponent<Health>();
         }
 
         private void Update()
         {            
+            if(health.IsDead()) return;
+
             if (IsInAttackRange() && fighter.CanAttack(player))
             {
                 fighter.Attack(player);

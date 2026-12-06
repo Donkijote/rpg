@@ -1,4 +1,5 @@
 using RPG.Combat;
+using RPG.Core;
 using RPG.Movement;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,8 +11,16 @@ namespace RPG.Control
     public class PlayerController : MonoBehaviour
     {
 
-        void Update()
+        Health health;
+
+        private void Start()
         {
+            health = GetComponent<Health>();
+        }
+
+        private void Update()
+        {
+            if(health.IsDead()) return;
             if(IntereactWithCombat()) return; 
             if (InteractWithMovement()) return;
         }

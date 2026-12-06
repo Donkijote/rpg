@@ -20,7 +20,7 @@ namespace RPG.Combat
         Mover mover;
         Animator animator;
 
-        float timeSinceLastAttack = 0;
+        float timeSinceLastAttack = Mathf.Infinity;
 
         private void Start()
         {

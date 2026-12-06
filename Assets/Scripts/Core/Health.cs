@@ -1,8 +1,9 @@
 using UnityEngine;
 
-namespace RPG.Combat
+namespace RPG.Core
 {
     [RequireComponent(typeof(Animator))]
+    [RequireComponent(typeof(ActionScheduler))]
     public class Health : MonoBehaviour
     {
         private static readonly int DieHash = Animator.StringToHash("die");
@@ -26,8 +27,10 @@ namespace RPG.Combat
         private void Die()
         {
             if(isDead) return;
+
             isDead = true;
             GetComponent<Animator>().SetTrigger(DieHash);
+            GetComponent<ActionScheduler>().CancelCurrentAction();
         }
     }
 }
