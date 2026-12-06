@@ -2,7 +2,6 @@ using RPG.Combat;
 using RPG.Movement;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEngine.UI.Image;
 
 namespace RPG.Control
 {
@@ -23,10 +22,11 @@ namespace RPG.Control
 
             foreach (RaycastHit hit in hits)
             {
-                if (!hit.transform.TryGetComponent<CombatTarget>(out var target)) continue;
+                if (!hit.transform.TryGetComponent<CombatTarget>(out CombatTarget target)) continue;
+                if (!GetComponent<Fighter>().CanAttack(target)) continue;
                 if (Mouse.current.leftButton.wasPressedThisFrame)
                 {
-                    GetComponent<Fighter>().Attack(target.gameObject);
+                    GetComponent<Fighter>().Attack(target);
                 }
                 return true;
             }

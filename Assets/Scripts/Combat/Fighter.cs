@@ -52,8 +52,11 @@ namespace RPG.Combat
 
         private void AttackBehaviour()
         {
-            if(timeSinceLastAttack > timeBetweenAttacks)
+            transform.LookAt(target.transform);
+
+            if (timeSinceLastAttack > timeBetweenAttacks)
             {
+                animator.ResetTrigger(StopAttackHash);
                 animator.SetTrigger(AttackHash);
                 timeSinceLastAttack = 0;              
             }
@@ -62,6 +65,7 @@ namespace RPG.Combat
         // Animation Event
         private void Hit()
         {            
+            if(target == null) return;
             target.TakeDamage(weaponDamage);
         }
 
@@ -70,14 +74,22 @@ namespace RPG.Combat
             return Vector3.Distance(transform.position, target.transform.position) < weaponRange;
         }
 
-        public void Attack(GameObject combatTarget)
+        public void Attack(CombatTarget combatTarget)
         {
             GetComponent<ActionScheduler>().StartAction(this);
             target = combatTarget.GetComponent<Health>();
         }
 
+        public bool CanAttack(CombatTarget combatTarget)
+        {
+            if (combatTarget == null) return false;
+            Health targetToTest = combatTarget.GetComponent<Health>();
+            return targetToTest != null && !targetToTest.IsDead();
+        }
+
         public void Cancel()
         {
+            animator.ResetTrigger(AttackHash);
             animator.SetTrigger(StopAttackHash);
             target = null;
         }
