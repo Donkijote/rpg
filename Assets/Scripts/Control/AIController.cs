@@ -1,7 +1,5 @@
-using RPG.C;
 using RPG.Combat;
 using RPG.Core;
-using RPG.Movement;
 using UnityEngine;
 
 namespace RPG.Control
@@ -39,6 +37,12 @@ namespace RPG.Control
         private bool IsInAttackRange()
         {                    
             return Vector3.Distance(player.transform.position, transform.position) < chaseDistance;
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, chaseDistance);
         }
     }
 }
