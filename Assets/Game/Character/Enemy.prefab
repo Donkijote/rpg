@@ -135,6 +135,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPG.Control.AIController
   chaseDistance: 5
+  suspiciousTime: 5
+  patrolPath: {fileID: 0}
 --- !u!4 &3350285530289955693 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
