@@ -8,6 +8,7 @@ namespace RPG.Control
 {
     [RequireComponent(typeof(Mover))]
     [RequireComponent(typeof(Fighter))]
+    [RequireComponent(typeof(Health))]
     public class PlayerController : MonoBehaviour
     {
 
@@ -49,7 +50,7 @@ namespace RPG.Control
 
                 if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.leftButton.isPressed)
                 {
-                    GetComponent<Mover>().StartMoveAction(hit.point);
+                    GetComponent<Mover>().StartMoveAction(hit.point, 1f);
                 }
                 return true;
             }

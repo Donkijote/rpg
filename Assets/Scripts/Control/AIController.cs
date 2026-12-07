@@ -1,9 +1,7 @@
 using RPG.Combat;
 using RPG.Core;
 using RPG.Movement;
-using System;
 using UnityEngine;
-using UnityEngine.AI;
 
 namespace RPG.Control
 {
@@ -18,6 +16,8 @@ namespace RPG.Control
         [SerializeField] float waypointTolerance = 1f;
         [SerializeField] float waypointDwellTime = 3f;
         [SerializeField] PatrolPath patrolPath;
+        [Range(0, 1)]
+        [SerializeField] float patrolSpeedFraction = 0.15f;
 
         Fighter fighter;
         GameObject player;
@@ -28,8 +28,6 @@ namespace RPG.Control
         float timeSinceLastSawPlayer = Mathf.Infinity;
         float timeSinceArrivedAtWaypoint = Mathf.Infinity;
         int currentWaypointIndex = 0;
-        float defaultSpeed;
-        const float patrolPathSpeed = 1.5f;
 
         private void Start()
         {
@@ -38,7 +36,6 @@ namespace RPG.Control
             health = GetComponent<Health>();
             mover = GetComponent<Mover>();
             guardPosition = transform.position;
-            defaultSpeed = transform.GetComponent<NavMeshAgent>().speed;
         }
 
         private void Update()
@@ -63,8 +60,7 @@ namespace RPG.Control
 
         private void AttackBehaviour()
         {
-            timeSinceLastSawPlayer = 0;
-            transform.GetComponent<NavMeshAgent>().speed = defaultSpeed;
+            timeSinceLastSawPlayer = 0;            
             fighter.Attack(player);
         }
 
@@ -76,8 +72,7 @@ namespace RPG.Control
 
         private void PatrolBehaviour()
         {
-            Vector3 nextPosition = guardPosition;
-            transform.GetComponent<NavMeshAgent>().speed = patrolPathSpeed;
+            Vector3 nextPosition = guardPosition;            
 
             if (patrolPath != null)
             {
@@ -91,7 +86,7 @@ namespace RPG.Control
 
             if (timeSinceArrivedAtWaypoint > waypointDwellTime)
             {
-                mover.StartMoveAction(nextPosition);                
+                mover.StartMoveAction(nextPosition, patrolSpeedFraction);                
             }            
         }
 

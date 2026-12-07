@@ -41,7 +41,7 @@ namespace RPG.Combat
 
             if (!GetIsInRage())
             {
-                mover.MoveTo(target.transform.position);
+                mover.MoveTo(target.transform.position, 1f);
             }
             else
             {
