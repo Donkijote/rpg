@@ -92,6 +92,7 @@ namespace RPG.Combat
             animator.ResetTrigger(AttackHash);
             animator.SetTrigger(StopAttackHash);
             target = null;
+            mover.Cancel();
         }
     }
 
