@@ -2278,6 +2278,7 @@ GameObject:
   - component: {fileID: 976034117}
   - component: {fileID: 976034116}
   - component: {fileID: 976034118}
+  - component: {fileID: 976034119}
   m_Layer: 2
   m_Name: Intro Sequence
   m_TagString: Untagged
@@ -2386,6 +2387,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b191d4cd0c909df4b9b6bd45f5acf9b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CinematicTrigger
+--- !u!114 &976034119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 976034113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bc7c2494bb4423408c4f8251d0a3949, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CinematicsControlRemover
 --- !u!1001 &1004397807
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3524,6 +3537,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8973973574220954839, guid: c34fe540b20cd5e408380805e380318f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 01b2546c969fe814794af634cb4534f4, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
