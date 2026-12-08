@@ -812,6 +812,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1889086344}
     m_Modifications:
+    - target: {fileID: 1286098418118152921, guid: c34fe540b20cd5e408380805e380318f, type: 3}
+      propertyPath: uniqueIdentifier
+      value: d8dffe90-4cdf-4488-946b-3cadf0ed2f01
+      objectReference: {fileID: 0}
     - target: {fileID: 2428369139406391626, guid: c34fe540b20cd5e408380805e380318f, type: 3}
       propertyPath: m_Name
       value: Enemy (1)
@@ -1459,6 +1463,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1889086344}
     m_Modifications:
+    - target: {fileID: 1286098418118152921, guid: c34fe540b20cd5e408380805e380318f, type: 3}
+      propertyPath: uniqueIdentifier
+      value: fab32102-8f84-4495-a3ae-a39ddae7ac48
+      objectReference: {fileID: 0}
     - target: {fileID: 2428369139406391626, guid: c34fe540b20cd5e408380805e380318f, type: 3}
       propertyPath: m_Name
       value: Enemy (4)
@@ -2651,6 +2659,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1889086344}
     m_Modifications:
+    - target: {fileID: 1286098418118152921, guid: c34fe540b20cd5e408380805e380318f, type: 3}
+      propertyPath: uniqueIdentifier
+      value: f0e3c386-9f72-4541-b24c-a0ec10796a8d
+      objectReference: {fileID: 0}
     - target: {fileID: 2428369139406391626, guid: c34fe540b20cd5e408380805e380318f, type: 3}
       propertyPath: m_Name
       value: Enemy (2)
@@ -2964,6 +2976,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1889086344}
     m_Modifications:
+    - target: {fileID: 1286098418118152921, guid: c34fe540b20cd5e408380805e380318f, type: 3}
+      propertyPath: uniqueIdentifier
+      value: c3efc45f-f74f-4650-ae4f-9103deb337b5
+      objectReference: {fileID: 0}
     - target: {fileID: 2428369139406391626, guid: c34fe540b20cd5e408380805e380318f, type: 3}
       propertyPath: m_Name
       value: Enemy (3)
@@ -3407,6 +3423,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1889086344}
     m_Modifications:
+    - target: {fileID: 1286098418118152921, guid: c34fe540b20cd5e408380805e380318f, type: 3}
+      propertyPath: uniqueIdentifier
+      value: ecf2856f-029a-45b7-b558-9496df9e8670
+      objectReference: {fileID: 0}
     - target: {fileID: 2428369139406391626, guid: c34fe540b20cd5e408380805e380318f, type: 3}
       propertyPath: m_Name
       value: Enemy Strong
@@ -3505,6 +3525,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1889086344}
     m_Modifications:
+    - target: {fileID: 1286098418118152921, guid: c34fe540b20cd5e408380805e380318f, type: 3}
+      propertyPath: uniqueIdentifier
+      value: 5425b569-6063-41d6-b9ce-4cdb9cfb1157
+      objectReference: {fileID: 0}
     - target: {fileID: 2428369139406391626, guid: c34fe540b20cd5e408380805e380318f, type: 3}
       propertyPath: m_Name
       value: Enemy
@@ -6094,6 +6118,10 @@ PrefabInstance:
     - target: {fileID: 5657753421930251171, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
       propertyPath: m_LocalPosition.z
       value: 17.300001
+      objectReference: {fileID: 0}
+    - target: {fileID: 6731318041985961689, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
+      propertyPath: uniqueIdentifier
+      value: 10e30dbe-5146-44c0-ba73-9272ef01192f
       objectReference: {fileID: 0}
     - target: {fileID: 8538107749739644170, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
       propertyPath: m_LocalPosition.x

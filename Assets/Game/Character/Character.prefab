@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 8135083875932604848}
   - component: {fileID: 4606279254323181344}
   - component: {fileID: 7871475877665924090}
+  - component: {fileID: 8867835179348287809}
   m_Layer: 0
   m_Name: Character
   m_TagString: Untagged
@@ -144,6 +145,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   target: {fileID: 0}
+  maxSpeed: 5.66
 --- !u!114 &8135083875932604848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,4 +185,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 086af82edf52a9748bfff0902aa3fa9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.Health
-  health: 100
+  healthPoints: 100
+--- !u!114 &8867835179348287809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5438816125113432786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea9374b509b70f4bba37e4a2ca8cf00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.Saving.SaveableEntity
+  uniqueIdentifier: 62dc792e-f41f-41d7-8670-1c00dd170b3c
