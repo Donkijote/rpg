@@ -6232,6 +6232,10 @@ PrefabInstance:
       propertyPath: uniqueIdentifier
       value: 070f1991-c90c-496c-b5f9-a1d322508ebf
       objectReference: {fileID: 0}
+    - target: {fileID: 6901587454968206653, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
+      propertyPath: m_UseGravity
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8538107749739644170, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
       propertyPath: m_LocalPosition.x
       value: -22.60214

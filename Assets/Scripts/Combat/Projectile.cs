@@ -9,6 +9,8 @@ namespace RPG.Combat
 
         Health target = null;
 
+        float damage = 0f;
+
         private void Update()
         {
             if(target == null) return;
@@ -17,9 +19,10 @@ namespace RPG.Combat
             transform.Translate(speed * Time.deltaTime * Vector3.forward);
         }
 
-        public void SetTarget(Health target)
+        public void SetTarget(Health target, float damage)
         {
             this.target = target;
+            this.damage = damage;
         }
 
         private Vector3 GetAimLocation()
@@ -28,6 +31,13 @@ namespace RPG.Combat
             if(!target.TryGetComponent<CapsuleCollider>(out var targetCapsule)) return target.transform.position;
 
             return target.transform.position + Vector3.up *  targetCapsule.height / 2;
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.GetComponent<Health>() != target) return;
+            target.TakeDamage(damage);
+            Destroy(gameObject);
         }
     }
 }
