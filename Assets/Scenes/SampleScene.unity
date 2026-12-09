@@ -1466,7 +1466,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1286098418118152921, guid: c34fe540b20cd5e408380805e380318f, type: 3}
       propertyPath: uniqueIdentifier
-      value: fab32102-8f84-4495-a3ae-a39ddae7ac48
+      value: ad028c8d-5724-4efc-8195-be6adcc0b3a6
       objectReference: {fileID: 0}
     - target: {fileID: 2428369139406391626, guid: c34fe540b20cd5e408380805e380318f, type: 3}
       propertyPath: m_Name
@@ -1517,8 +1517,7 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 237973538}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 1871406350890325590, guid: c34fe540b20cd5e408380805e380318f, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c34fe540b20cd5e408380805e380318f, type: 3}
@@ -3533,10 +3532,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1889086344}
     m_Modifications:
-    - target: {fileID: 1286098418118152921, guid: c34fe540b20cd5e408380805e380318f, type: 3}
-      propertyPath: uniqueIdentifier
-      value: 5425b569-6063-41d6-b9ce-4cdb9cfb1157
-      objectReference: {fileID: 0}
     - target: {fileID: 2428369139406391626, guid: c34fe540b20cd5e408380805e380318f, type: 3}
       propertyPath: m_Name
       value: Enemy
@@ -3586,8 +3581,7 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 744726979}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 1871406350890325590, guid: c34fe540b20cd5e408380805e380318f, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c34fe540b20cd5e408380805e380318f, type: 3}

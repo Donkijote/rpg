@@ -13,9 +13,7 @@ namespace RPG.Combat
         private static readonly int StopAttackHash = Animator.StringToHash("stopAttack");
         private static readonly int AttackHash = Animator.StringToHash("attack");
 
-        [SerializeField] float weaponRange = 2f;
-        [SerializeField] float timeBetweenAttacks = 1f;
-        [SerializeField] float weaponDamage = 10f;        
+        [SerializeField] float timeBetweenAttacks = 1f;   
         [SerializeField] Transform handTransform = null;
         [SerializeField] Weapon weapon = null;
 
@@ -76,12 +74,12 @@ namespace RPG.Combat
         private void Hit()
         {            
             if(target == null) return;
-            target.TakeDamage(weaponDamage);
+            target.TakeDamage(weapon.GetWeaponDamage());
         }
 
         private bool GetIsInRage()
         {
-            return Vector3.Distance(transform.position, target.transform.position) < weaponRange;
+            return Vector3.Distance(transform.position, target.transform.position) < weapon.GetWeaponRange();
         }
 
         public void Attack(GameObject combatTarget)
