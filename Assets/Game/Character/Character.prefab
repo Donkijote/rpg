@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2440989611401603314}
   - component: {fileID: 7844624981734767063}
   - component: {fileID: 3652444178849569304}
+  - component: {fileID: 8772394413170637477}
   - component: {fileID: 5327442175548060519}
   - component: {fileID: 8135083875932604848}
   - component: {fileID: 4606279254323181344}
@@ -158,6 +159,33 @@ CapsuleCollider:
   m_Height: 1.76
   m_Direction: 1
   m_Center: {x: 0, y: 0.82, z: 0}
+--- !u!54 &8772394413170637477
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5438816125113432786}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!114 &5327442175548060519
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196,11 +224,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d10995376d9f194195ed83c033cf9ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.Fighter
-  weaponRange: 2
   timeBetweenAttacks: 1
-  weaponDamage: 10
-  weaponPrefab: {fileID: 0}
   handTransform: {fileID: 0}
+  defaultWeapon: {fileID: 0}
 --- !u!114 &7871475877665924090
 MonoBehaviour:
   m_ObjectHideFlags: 0
