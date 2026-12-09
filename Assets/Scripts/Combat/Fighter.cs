@@ -14,7 +14,8 @@ namespace RPG.Combat
         private static readonly int AttackHash = Animator.StringToHash("attack");
 
         [SerializeField] float timeBetweenAttacks = 1f;   
-        [SerializeField] Transform handTransform = null;
+        [SerializeField] Transform rightHandTransform = null;
+        [SerializeField] Transform leftHandTransform = null;
         [SerializeField] Weapon defaultWeapon = null;
 
         Health target;
@@ -69,7 +70,7 @@ namespace RPG.Combat
         {
             currentWeapon = weapon;
             if(weapon == null) return;
-            weapon.Spawn(handTransform, animator);
+            weapon.Spawn(rightHandTransform, leftHandTransform, animator);
         }
 
         // Animation Event

@@ -24,6 +24,14 @@ PrefabInstance:
       propertyPath: weaponOverride
       value: 
       objectReference: {fileID: 22100000, guid: 0ed75b102df50ff468cc1cf77d8f42a1, type: 2}
+    - target: {fileID: 4606279254323181344, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: leftHandTransform
+      value: 
+      objectReference: {fileID: 7486216953184742128}
+    - target: {fileID: 4606279254323181344, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: rightHandTransform
+      value: 
+      objectReference: {fileID: 7486216953184668312}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalPosition.x
       value: 54.32
@@ -79,11 +87,17 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 6053660266804548619, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+    - {fileID: 7416284867617998927, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
 --- !u!4 &7486216953184668312 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8300504132576610088, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+  m_PrefabInstance: {fileID: 1501161165578849712}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7486216953184742128 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8300504132576683840, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
   m_PrefabInstance: {fileID: 1501161165578849712}
   m_PrefabAsset: {fileID: 0}
