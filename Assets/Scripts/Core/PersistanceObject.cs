@@ -10,12 +10,13 @@ namespace RPG.Core
         static bool hasSpawned = false;
 
         private void Awake()
-        {
-            if (hasSpawned) return;
+        {            
+            GameObject spawner = GameObject.FindWithTag("Respawn");
+            if (hasSpawned && spawner != null) return;
 
             SpawnPersistentObjects();
 
-            hasSpawned = true;
+            hasSpawned = true;            
 
         }
 

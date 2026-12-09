@@ -1,4 +1,6 @@
+using Newtonsoft.Json.Linq;
 using RPG.Core;
+using RPG.Saving;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -8,7 +10,7 @@ namespace RPG.Movement
     [RequireComponent(typeof(Animator))]
     [RequireComponent(typeof(ActionScheduler))]
     [RequireComponent(typeof(Health))]
-    public class Mover : MonoBehaviour, IAction
+    public class Mover : MonoBehaviour, IAction, IJsonSavable
     {
         private static readonly int ForwardSpeedHash = Animator.StringToHash("forwardSpeed");
         [SerializeField] Transform target;
@@ -54,6 +56,19 @@ namespace RPG.Movement
             Vector3 localVelocity = transform.InverseTransformDirection(velocity);
             float speed = localVelocity.z;
             GetComponent<Animator>().SetFloat(ForwardSpeedHash, speed);
+        }
+
+        public JToken CaptureAsJToken()
+        {
+            return transform.position.ToToken();
+        }
+
+        public void RestoreFromJToken(JToken state)
+        {
+            GetComponent<NavMeshAgent>().enabled = false;
+            transform.position = state.ToVector3();
+            GetComponent<NavMeshAgent>().enabled = true;
+            GetComponent<ActionScheduler>().CancelCurrentAction();
         }
     }
 

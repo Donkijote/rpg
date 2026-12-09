@@ -33,13 +33,20 @@ namespace RPG.SceneManagement
             DontDestroyOnLoad(gameObject);
 
             Fader fader = FindAnyObjectByType<Fader>();
+            SavingWrapper savingWrapper = FindAnyObjectByType<SavingWrapper>();
 
             yield return fader.FadeOut(fadeOutTime);
 
+            savingWrapper.Save();
+
             yield return SceneManager.LoadSceneAsync(sceneToLoad);
+
+            savingWrapper.Load();
 
             Portal otherPortal = GetOtherPortal();
             UpdatePlayer(otherPortal);
+
+            savingWrapper.Save();
 
             yield return new WaitForSeconds(fadeWaitTime);
             yield return fader.FadeIn(fadeInTime);
