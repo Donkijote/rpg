@@ -6107,22 +6107,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Core
       objectReference: {fileID: 0}
-    - target: {fileID: 5657753421930251171, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 64.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 5657753421930251171, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 10.03013
-      objectReference: {fileID: 0}
-    - target: {fileID: 5657753421930251171, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 17.300001
-      objectReference: {fileID: 0}
-    - target: {fileID: 6731318041985961689, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
-      propertyPath: uniqueIdentifier
-      value: 10e30dbe-5146-44c0-ba73-9272ef01192f
-      objectReference: {fileID: 0}
     - target: {fileID: 8538107749739644170, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
       propertyPath: m_LocalPosition.x
       value: -22.60214

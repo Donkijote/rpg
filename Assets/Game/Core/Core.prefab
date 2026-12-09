@@ -136,7 +136,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8538107749739644170}
-  - component: {fileID: 1222252593903718649}
+  - component: {fileID: 629451031532112003}
   m_Layer: 0
   m_Name: Core
   m_TagString: Untagged
@@ -164,7 +164,7 @@ Transform:
   - {fileID: 4801184316000839219}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1222252593903718649
+--- !u!114 &629451031532112003
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -236,19 +236,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5792309164314959173, guid: 856445bdb0f2ff144a08a9df7721bb35, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 54.32
+      value: 56.17569
       objectReference: {fileID: 0}
     - target: {fileID: 5792309164314959173, guid: 856445bdb0f2ff144a08a9df7721bb35, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.03012991
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5792309164314959173, guid: 856445bdb0f2ff144a08a9df7721bb35, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 14.3
+      value: 21.248074
       objectReference: {fileID: 0}
     - target: {fileID: 5792309164314959173, guid: 856445bdb0f2ff144a08a9df7721bb35, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.15512504
       objectReference: {fileID: 0}
     - target: {fileID: 5792309164314959173, guid: 856445bdb0f2ff144a08a9df7721bb35, type: 3}
       propertyPath: m_LocalRotation.x
@@ -256,7 +256,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5792309164314959173, guid: 856445bdb0f2ff144a08a9df7721bb35, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: -0.9878949
       objectReference: {fileID: 0}
     - target: {fileID: 5792309164314959173, guid: 856445bdb0f2ff144a08a9df7721bb35, type: 3}
       propertyPath: m_LocalRotation.z
@@ -268,7 +268,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5792309164314959173, guid: 856445bdb0f2ff144a08a9df7721bb35, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -162.152
       objectReference: {fileID: 0}
     - target: {fileID: 5792309164314959173, guid: 856445bdb0f2ff144a08a9df7721bb35, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -298,15 +298,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2521343386126867187, guid: 695107b5df7b9f74bafb6edb235953ff, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 64.32004
+      value: 66.17569
       objectReference: {fileID: 0}
     - target: {fileID: 2521343386126867187, guid: 695107b5df7b9f74bafb6edb235953ff, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.030118
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2521343386126867187, guid: 695107b5df7b9f74bafb6edb235953ff, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 17.300007
+      value: 24.248074
       objectReference: {fileID: 0}
     - target: {fileID: 2521343386126867187, guid: 695107b5df7b9f74bafb6edb235953ff, type: 3}
       propertyPath: m_LocalRotation.w
@@ -368,15 +368,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4068523281921267249, guid: f24cc4729c3b79d4c99cb2c531daf49c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 64.32
+      value: 66.17569
       objectReference: {fileID: 0}
     - target: {fileID: 4068523281921267249, guid: f24cc4729c3b79d4c99cb2c531daf49c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.03013
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4068523281921267249, guid: f24cc4729c3b79d4c99cb2c531daf49c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 17.300001
+      value: 24.248074
       objectReference: {fileID: 0}
     - target: {fileID: 4068523281921267249, guid: f24cc4729c3b79d4c99cb2c531daf49c, type: 3}
       propertyPath: m_LocalRotation.w

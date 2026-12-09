@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4718287996076960514}
   m_Layer: 0
   m_Name: PersistanceObject
-  m_TagString: Untagged
+  m_TagString: Respawn
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -183,11 +183,16 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6034339573009495211, guid: 22ad3efedcfb4cc49a0f833175c4a195, type: 3}
+      propertyPath: m_Alpha
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7928763159808757650, guid: 22ad3efedcfb4cc49a0f833175c4a195, type: 3}
       propertyPath: m_Name
       value: Saving
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3400132148831144838, guid: 22ad3efedcfb4cc49a0f833175c4a195, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
