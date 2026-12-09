@@ -21,7 +21,7 @@ GameObject:
   - component: {fileID: 3657845222672503154}
   m_Layer: 0
   m_Name: Character
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -224,7 +224,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d290d5e47ca5aa14b86e230cac988403, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPG.Saving.SaveableEntity
-  uniqueIdentifier: Player
+  uniqueIdentifier: 
 --- !u!114 &3657845222672503154
 MonoBehaviour:
   m_ObjectHideFlags: 0

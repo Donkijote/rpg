@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 5438816125113432786, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 7871475877665924090, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: health
       value: 20
@@ -63,6 +67,10 @@ PrefabInstance:
     - target: {fileID: 7871475877665924090, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: healthPoints
       value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 8867835179348287809, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: uniqueIdentifier
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
