@@ -1,5 +1,6 @@
 using RPG.Core;
 using RPG.Movement;
+using System;
 using UnityEngine;
 
 namespace RPG.Combat
@@ -14,7 +15,9 @@ namespace RPG.Combat
 
         [SerializeField] float weaponRange = 2f;
         [SerializeField] float timeBetweenAttacks = 1f;
-        [SerializeField] float weaponDamage = 10f;
+        [SerializeField] float weaponDamage = 10f;        
+        [SerializeField] Transform handTransform = null;
+        [SerializeField] Weapon weapon = null;
 
         Health target;
         Mover mover;
@@ -26,6 +29,7 @@ namespace RPG.Combat
         {
             mover = GetComponent<Mover>();
             animator = GetComponent<Animator>();
+            SpawnWeapon();
         }
 
         private void Update()
@@ -60,6 +64,12 @@ namespace RPG.Combat
                 animator.SetTrigger(AttackHash);
                 timeSinceLastAttack = 0;              
             }
+        }
+
+        private void SpawnWeapon()
+        {
+            if (weapon == null) return;
+            weapon.Spawn(handTransform, animator);
         }
 
         // Animation Event

@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 36.62214
+      value: -7.027
       objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalPosition.y
@@ -22,11 +22,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2.2080503
+      value: 24.535
       objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.34721178
+      value: -0.065487675
       objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalRotation.x
@@ -34,7 +34,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9377868
+      value: -0.9978534
       objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalRotation.z
@@ -46,7 +46,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 139.366
+      value: -187.51
       objectReference: {fileID: 0}
     - target: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -66,15 +66,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7871475877665924090, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: healthPoints
-      value: 80
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 8867835179348287809, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: uniqueIdentifier
-      value: 
+      value: 6b083ef6-6791-40d3-966e-c4476e46c1e0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3657845222672503154, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
     m_RemovedGameObjects:
     - {fileID: 5220152337267739370, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+    - {fileID: 8300504132576470478, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4951523478496596213, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       insertIndex: -1

@@ -15,14 +15,9 @@ namespace RPG.SceneManagement
        IEnumerator Start()
         {
             Fader fader = GetComponent<Fader>();
-            Debug.Log($"Fader: {fader.name}");
             yield return fader.FadeOut(0.2f);
-            Debug.Log($"Faded out");
-            yield return GetComponent<JsonSavingSystem>().LoadLastScene(defaultSaveFile);
-            Debug.Log($"Loaded last scene");            
-            Debug.Log($"Fading in");
-            yield return fader.FadeIn(fadeInTime);
-            Debug.Log($"Faded in");
+            yield return GetComponent<JsonSavingSystem>().LoadLastScene(defaultSaveFile);          
+            yield return fader.FadeIn(fadeInTime);                
         }
 
         private void Update()
