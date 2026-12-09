@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.Weapon
   animatorOverride: {fileID: 22100000, guid: 97fddf4785c8d9946b13740376bfed0f, type: 2}
   equippedPrefab: {fileID: 3743024756320098523, guid: 9408dcb45fba48740984c46785839b30, type: 3}
+  projectile: {fileID: 4763865144388944755, guid: 65920d7c27032e146a83e0bc9235bd8c, type: 3}
   weaponRange: 7
   weaponDamage: 10
   isRightHanded: 0

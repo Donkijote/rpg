@@ -1,3 +1,5 @@
+using RPG.Core;
+using System;
 using UnityEngine;
 
 namespace RPG.Combat
@@ -7,6 +9,7 @@ namespace RPG.Combat
     {
         [SerializeField] AnimatorOverrideController animatorOverride = null;
         [SerializeField] GameObject equippedPrefab = null;
+        [SerializeField] Projectile projectile = null;
         [SerializeField] float weaponRange = 2f;        
         [SerializeField] float weaponDamage = 10f;
         [SerializeField] bool isRightHanded = true;
@@ -14,18 +17,33 @@ namespace RPG.Combat
         public void Spawn(Transform rightHand, Transform leftHand, Animator animator)
         {
             if(equippedPrefab != null)
-            {
-                Transform handTransform;
-
-                if(isRightHanded) handTransform = rightHand;
-                else handTransform = leftHand;
-                 
-                Instantiate(equippedPrefab, handTransform);
+            {                
+                Instantiate(equippedPrefab, GetHandTransform(rightHand, leftHand));
             }
             if(animatorOverride != null)
             {
                 animator.runtimeAnimatorController = animatorOverride;
             }            
+        }
+
+        public bool HasProjectile()
+        {
+            return projectile != null;
+        }
+
+        public void LaunchProjectile(Transform rightHand, Transform leftHand, Health target)
+        {
+            Projectile projectileInstance = Instantiate(projectile, GetHandTransform(rightHand, leftHand).position, Quaternion.identity);
+            projectileInstance.SetTarget(target);
+        }
+
+        private Transform GetHandTransform(Transform rightHand, Transform leftHand)
+        {
+            Transform handTransform;
+            if (isRightHanded) handTransform = rightHand;
+            else handTransform = leftHand;
+
+            return handTransform;
         }
 
         public float GetWeaponRange()

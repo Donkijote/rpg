@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b9f1cc2f46588f43944de76d94282f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
+  speed: 8
 --- !u!1001 &3612490738513727762
 PrefabInstance:
   m_ObjectHideFlags: 0
