@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ArrowProjectiles Red
       objectReference: {fileID: 0}
+    - target: {fileID: 4763865144388944755, guid: 65920d7c27032e146a83e0bc9235bd8c, type: 3}
+      propertyPath: hitEffect
+      value: 
+      objectReference: {fileID: 2152017666499352789, guid: bd21cc94f9716b847a52e4cfe73eba41, type: 3}
     - target: {fileID: 5570405150827422717, guid: 65920d7c27032e146a83e0bc9235bd8c, type: 3}
       propertyPath: m_Parameters.colorGradient.atime1
       value: 65535
