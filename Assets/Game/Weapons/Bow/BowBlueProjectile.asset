@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a749e05d9aa86f43aa528c23b2de8ec, type: 3}
-  m_Name: Bow
+  m_Name: BowBlueProjectile
   m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.Weapon
   animatorOverride: {fileID: 22100000, guid: 97fddf4785c8d9946b13740376bfed0f, type: 2}
   equippedPrefab: {fileID: 3743024756320098523, guid: 9408dcb45fba48740984c46785839b30, type: 3}
-  projectile: {fileID: 4763865144388944755, guid: 65920d7c27032e146a83e0bc9235bd8c, type: 3}
-  weaponRange: 7
+  projectile: {fileID: 6099366284588015383, guid: d42c3b6c183acff469eadaa362f7b6a7, type: 3}
+  weaponRange: 15
   weaponDamage: 10
   isRightHanded: 0

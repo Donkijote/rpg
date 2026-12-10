@@ -14,11 +14,17 @@ namespace RPG.Combat
         [SerializeField] float weaponDamage = 10f;
         [SerializeField] bool isRightHanded = true;
 
+        const string weaponName = "Weapon";
+
         public void Spawn(Transform rightHand, Transform leftHand, Animator animator)
         {
+
+            DestroyOldWeapon(rightHand, leftHand);
+
             if(equippedPrefab != null)
             {                
-                Instantiate(equippedPrefab, GetHandTransform(rightHand, leftHand));
+                GameObject weapon = Instantiate(equippedPrefab, GetHandTransform(rightHand, leftHand));
+                weapon.name = weaponName;
             }
             if(animatorOverride != null)
             {
@@ -44,6 +50,19 @@ namespace RPG.Combat
             else handTransform = leftHand;
 
             return handTransform;
+        }
+
+        private void DestroyOldWeapon(Transform rightHand, Transform leftHand)
+        {
+            Transform oldWeapon = rightHand.Find(weaponName);
+            if(oldWeapon == null)
+            {
+                oldWeapon = leftHand.Find(weaponName);
+            }
+            if (oldWeapon == null) return;
+
+            oldWeapon.name = "DESTROYING";
+            Destroy(oldWeapon.gameObject);
         }
 
         public float GetWeaponRange()
