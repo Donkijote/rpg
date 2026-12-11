@@ -17,6 +17,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: f4e2d03ac5c43b2488f0349705de1df0, type: 2}
     - target: {fileID: 4606279254323181344, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: defaultWeapon
+      value: 
+      objectReference: {fileID: 11400000, guid: f4e2d03ac5c43b2488f0349705de1df0, type: 2}
+    - target: {fileID: 4606279254323181344, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: handTransform
       value: 
       objectReference: {fileID: 8973973574234318981}

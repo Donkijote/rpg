@@ -9,13 +9,13 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 4606279254323181344, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
-      propertyPath: weapon
-      value: 
-      objectReference: {fileID: 11400000, guid: 2fcf93ced21bc46409b3cea0d9c919fb, type: 2}
-    - target: {fileID: 4606279254323181344, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: weaponPrefab
       value: 
       objectReference: {fileID: 9184189419795125548, guid: d3adf72916919104882ab5ed6e699f4c, type: 3}
+    - target: {fileID: 4606279254323181344, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: defaultWeapon
+      value: 
+      objectReference: {fileID: 11400000, guid: f4e2d03ac5c43b2488f0349705de1df0, type: 2}
     - target: {fileID: 4606279254323181344, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: handTransform
       value: 
@@ -82,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8867835179348287809, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: uniqueIdentifier
-      value: 010c5610-5ce4-4606-8c21-13df3e97ffd3
+      value: Player
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
