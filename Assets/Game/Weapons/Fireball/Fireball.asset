@@ -17,4 +17,4 @@ MonoBehaviour:
   projectile: {fileID: 4763865144388944755, guid: 7156b700e336f994784cc0c9f9ceb4ab, type: 3}
   weaponRange: 7
   weaponDamage: 30
-  isRightHanded: 1
+  isRightHanded: 0
