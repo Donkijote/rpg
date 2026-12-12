@@ -80,13 +80,6 @@ namespace RPG.Combat
             if(weapon == null) return;     
             currentWeapon = weapon;            
             weapon.Spawn(rightHandTransform, leftHandTransform, animator);
-            Debug.Log(
-                $"[EQUIP] " +
-                $"GameObject: {gameObject.name} | " +
-                $"Instance: {GetEntityId()} | " +
-                $"Weapon: {currentWeapon?.name} | " +
-                $"Frame: {Time.frameCount}"
-            );
         }
 
         public Weapon GetCurrentWeapon()
@@ -143,27 +136,12 @@ namespace RPG.Combat
 
         public JToken CaptureAsJToken()
         {
-            Debug.Log(
-               $"[SAVE] " +
-               $"GameObject: {gameObject.name} | " +
-               $"Instance: {GetEntityId()} | " +
-               $"Weapon: {currentWeapon?.name} | " +
-               $"Frame: {Time.frameCount}"
-           );
             return currentWeapon == null ? JValue.CreateNull() : JToken.FromObject(currentWeapon.name);
         }
 
         public void RestoreFromJToken(JToken state)
         {
             string weaponName = state == null || state.Type == JTokenType.Null ? null : state.ToObject<string>();
-
-            Debug.Log(
-              $"[RESTORE] " +
-              $"GameObject: {gameObject.name} | " +
-              $"Instance: {GetEntityId()} | " +
-              $"Weapon: {weaponName} | " +
-              $"Frame: {Time.frameCount}"
-          );
 
             Weapon weapon = string.IsNullOrEmpty(weaponName) ? null : Resources.Load<Weapon>(weaponName);
             if (weapon == null)
