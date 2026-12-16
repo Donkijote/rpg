@@ -1,11 +1,14 @@
 using Newtonsoft.Json.Linq;
+using RPG.Core;
 using RPG.Saving;
+using RPG.Stats;
 using UnityEngine;
 
-namespace RPG.Core
+namespace RPG.Attributes
 {
     [RequireComponent(typeof(Animator))]
     [RequireComponent(typeof(ActionScheduler))]
+    [RequireComponent(typeof(BaseStats))]
     public class Health : MonoBehaviour, IJsonSavable
     {
         private static readonly int DieHash = Animator.StringToHash("die");
@@ -13,6 +16,11 @@ namespace RPG.Core
         [SerializeField] float healthPoints = 100f;
 
         bool isDead = false;
+
+        private void Start()
+        {
+            healthPoints = GetComponent<BaseStats>().GetHealth();
+        }
 
         public bool IsDead()
         {
@@ -27,6 +35,12 @@ namespace RPG.Core
                 Die();
             }
         }
+
+        public float GetPercentage()
+        {
+            return healthPoints / GetComponent<BaseStats>().GetHealth() * 100;
+        }
+
         private void Die()
         {
             if(isDead) return;

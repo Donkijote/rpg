@@ -1,8 +1,8 @@
 using Newtonsoft.Json.Linq;
+using RPG.Attributes;
 using RPG.Core;
 using RPG.Movement;
 using RPG.Saving;
-using System;
 using UnityEngine;
 
 namespace RPG.Combat
@@ -80,6 +80,11 @@ namespace RPG.Combat
             if(weapon == null) return;     
             currentWeapon = weapon;            
             weapon.Spawn(rightHandTransform, leftHandTransform, animator);
+        }
+
+        public Health GetTarget()
+        {
+            return target;
         }
 
         public Weapon GetCurrentWeapon()

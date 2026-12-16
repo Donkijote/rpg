@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: defaultWeapon
       value: 
       objectReference: {fileID: 11400000, guid: 102ea413140c1cc4db2307dd1f58beae, type: 2}
+    - target: {fileID: 7553525344160184209, guid: c34fe540b20cd5e408380805e380318f, type: 3}
+      propertyPath: characterClass
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8667499980304885654, guid: c34fe540b20cd5e408380805e380318f, type: 3}
       propertyPath: chaseDistance
       value: 20

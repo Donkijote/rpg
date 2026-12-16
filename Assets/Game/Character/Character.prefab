@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 7871475877665924090}
   - component: {fileID: 8867835179348287809}
   - component: {fileID: 3657845222672503154}
+  - component: {fileID: 151506008018535433}
   m_Layer: 0
   m_Name: Character
   m_TagString: Player
@@ -225,7 +226,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.Fighter
   timeBetweenAttacks: 1
-  handTransform: {fileID: 0}
+  rightHandTransform: {fileID: 0}
+  leftHandTransform: {fileID: 0}
   defaultWeapon: {fileID: 0}
 --- !u!114 &7871475877665924090
 MonoBehaviour:
@@ -265,6 +267,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26726f1201fce424b8aee9aa8af5005f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+--- !u!114 &151506008018535433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5438816125113432786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f811a9ea1ec1e64abf2c10023b7e853, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.Stats.BaseStats
+  startingLevel: 1
+  characterClass: 1
+  progression: {fileID: 11400000, guid: af96221c1e7a28344a17d8aeca8b8d24, type: 2}
 --- !u!1 &6053660266804548619
 GameObject:
   m_ObjectHideFlags: 0
