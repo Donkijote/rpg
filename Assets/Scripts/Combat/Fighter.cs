@@ -1,8 +1,10 @@
 using Newtonsoft.Json.Linq;
+
 using RPG.Attributes;
 using RPG.Core;
 using RPG.Movement;
 using RPG.Saving;
+
 using UnityEngine;
 
 namespace RPG.Combat
@@ -15,15 +17,15 @@ namespace RPG.Combat
         private static readonly int StopAttackHash = Animator.StringToHash("stopAttack");
         private static readonly int AttackHash = Animator.StringToHash("attack");
 
-        [SerializeField] float timeBetweenAttacks = 1f;   
+        [SerializeField] float timeBetweenAttacks = 1f;
         [SerializeField] Transform rightHandTransform = null;
         [SerializeField] Transform leftHandTransform = null;
-        [SerializeField] Weapon defaultWeapon = null;        
+        [SerializeField] Weapon defaultWeapon = null;
 
         Health target;
         Mover mover;
         Animator animator;
-        Weapon currentWeapon = null;        
+        Weapon currentWeapon = null;
 
         float timeSinceLastAttack = Mathf.Infinity;
 
@@ -35,8 +37,8 @@ namespace RPG.Combat
 
         private void Start()
         {
-            if(currentWeapon == null)
-            {                
+            if (currentWeapon == null)
+            {
                 EquipWeapon(defaultWeapon);
             }
         }
@@ -71,14 +73,14 @@ namespace RPG.Combat
             {
                 animator.ResetTrigger(StopAttackHash);
                 animator.SetTrigger(AttackHash);
-                timeSinceLastAttack = 0;              
+                timeSinceLastAttack = 0;
             }
         }
 
         public void EquipWeapon(Weapon weapon)
         {
-            if(weapon == null) return;     
-            currentWeapon = weapon;            
+            if (weapon == null) return;
+            currentWeapon = weapon;
             weapon.Spawn(rightHandTransform, leftHandTransform, animator);
         }
 
@@ -94,17 +96,18 @@ namespace RPG.Combat
 
         // Animation Event
         private void Hit()
-        {            
-            if(target == null) return;
+        {
+            if (target == null) return;
 
             if (currentWeapon == null) return;
 
-            if (currentWeapon.HasProjectile()) 
+            if (currentWeapon.HasProjectile())
             {
-                currentWeapon.LaunchProjectile(rightHandTransform, leftHandTransform, target);
-            } else
+                currentWeapon.LaunchProjectile(rightHandTransform, leftHandTransform, target, gameObject);
+            }
+            else
             {
-                target.TakeDamage(currentWeapon.GetWeaponDamage());
+                target.TakeDamage(gameObject, currentWeapon.GetWeaponDamage());
             }
         }
 

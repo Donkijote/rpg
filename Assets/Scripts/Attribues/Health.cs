@@ -1,7 +1,10 @@
 using Newtonsoft.Json.Linq;
+
+using RPG.Attribues;
 using RPG.Core;
 using RPG.Saving;
 using RPG.Stats;
+
 using UnityEngine;
 
 namespace RPG.Attributes
@@ -25,14 +28,15 @@ namespace RPG.Attributes
         public bool IsDead()
         {
             return healthPoints <= 0;
-        }     
+        }
 
-        public void TakeDamage(float damage)
+        public void TakeDamage(GameObject instigator, float damage)
         {
             healthPoints = Mathf.Max(healthPoints - damage, 0);
             if (IsDead())
             {
                 Die();
+                AwardExperience(instigator);
             }
         }
 
@@ -43,12 +47,22 @@ namespace RPG.Attributes
 
         private void Die()
         {
-            if(isDead) return;
+            if (isDead) return;
 
             isDead = true;
             GetComponent<Animator>().SetTrigger(DieHash);
             GetComponent<ActionScheduler>().CancelCurrentAction();
         }
+
+        private void AwardExperience(GameObject instigator)
+        {
+            Experience experience = instigator.GetComponent<Experience>();
+
+            if (experience == null) return;
+
+            experience.GainExperience(GetComponent<BaseStats>().GetExperienceReward());
+        }
+
 
         public JToken CaptureAsJToken()
         {
@@ -62,6 +76,6 @@ namespace RPG.Attributes
             {
                 Die();
             }
-        }        
+        }
     }
 }
