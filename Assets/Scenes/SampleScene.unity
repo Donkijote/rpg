@@ -6405,6 +6405,10 @@ PrefabInstance:
       propertyPath: m_Height
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1374083602800458820, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 56
+      objectReference: {fileID: 0}
     - target: {fileID: 1498156773381617024, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
       propertyPath: m_Center.y
       value: 0.88
@@ -6463,11 +6467,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6731318041985961689, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
       propertyPath: uniqueIdentifier
-      value: 5548bc56-c1dd-4aee-8914-5f9c6a2e3387
+      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 6901587454968206653, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
       propertyPath: m_UseGravity
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7936987367362015729, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 62.69995
       objectReference: {fileID: 0}
     - target: {fileID: 8538107749739644170, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6509,6 +6517,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8763034207963727000, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 58.80005
+      objectReference: {fileID: 0}
     - target: {fileID: 9177899619049285115, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
       value: 25
@@ -6516,6 +6528,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 4652637122753062871, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
+    - {fileID: 8248475709661264787, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ce8a665632fcc6648bac5f8718d0a045, type: 3}

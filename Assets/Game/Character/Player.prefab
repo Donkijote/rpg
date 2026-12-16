@@ -70,13 +70,34 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8867835179348287809, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: uniqueIdentifier
-      value: Player
+      value: 61f0a841-3e4c-4022-90f7-8e3b3ef2da1b
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5438816125113432786, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8510820461157494624}
   m_SourcePrefab: {fileID: 100100000, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+--- !u!1 &6894936620420380514 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5438816125113432786, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+  m_PrefabInstance: {fileID: 1501161165578849712}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8510820461157494624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6894936620420380514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 141e33f7cf5757043abdd91ed2b88033, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.Attribues.Experience
+  experiencePoints: 0
 --- !u!4 &7486216953184668312 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8300504132576610088, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
