@@ -16,6 +16,6 @@ MonoBehaviour:
   equippedPrefab: {fileID: 9184189419795125548, guid: d3adf72916919104882ab5ed6e699f4c, type: 3}
   projectile: {fileID: 0}
   weaponRange: 2
-  weaponDamage: 10
-  weaponPercentageBonus: 2
+  weaponDamage: 2
+  weaponPercentageBonus: 20
   isRightHanded: 1

@@ -14,5 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.Weapon
   animatorOverride: {fileID: 0}
   equippedPrefab: {fileID: 0}
-  weaponRange: 1
-  weaponDamage: 3
+  projectile: {fileID: 0}
+  weaponRange: 2
+  weaponDamage: 0
+  weaponPercentageBonus: 0
+  isRightHanded: 1
