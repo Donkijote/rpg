@@ -1,5 +1,7 @@
-using RPG.Saving;
 using System.Collections;
+
+using RPG.Saving;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,12 +14,12 @@ namespace RPG.SceneManagement
         const string defaultSaveFile = "save";
         [SerializeField] float fadeInTime = 1f;
 
-       IEnumerator Start()
+        IEnumerator Start()
         {
             Fader fader = GetComponent<Fader>();
             yield return fader.FadeOut(0.2f);
-            yield return GetComponent<JsonSavingSystem>().LoadLastScene(defaultSaveFile);          
-            yield return fader.FadeIn(fadeInTime);                
+            yield return GetComponent<JsonSavingSystem>().LoadLastScene(defaultSaveFile);
+            yield return fader.FadeIn(fadeInTime);
         }
 
         private void Update()
@@ -30,6 +32,10 @@ namespace RPG.SceneManagement
             {
                 Save();
             }
+            else if (Keyboard.current.deleteKey.wasPressedThisFrame)
+            {
+                Delete();
+            }
         }
 
         public void Save()
@@ -40,6 +46,11 @@ namespace RPG.SceneManagement
         public void Load()
         {
             GetComponent<JsonSavingSystem>().Load(defaultSaveFile);
+        }
+
+        public void Delete()
+        {
+            GetComponent<JsonSavingSystem>().Delete(defaultSaveFile);
         }
     }
 
