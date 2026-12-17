@@ -16,6 +16,8 @@ namespace RPG.Attribues
             experiencePoints += experience;
         }
 
+        public float GetExperiencePoints() { return experiencePoints; }
+
         public JToken CaptureAsJToken()
         {
             return JToken.FromObject(experiencePoints);
