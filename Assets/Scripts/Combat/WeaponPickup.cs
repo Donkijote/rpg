@@ -1,5 +1,5 @@
-using System;
 using System.Collections;
+
 using UnityEngine;
 
 namespace RPG.Combat
@@ -12,7 +12,7 @@ namespace RPG.Combat
 
         private void OnTriggerEnter(Collider other)
         {
-            if(other.CompareTag("Player"))
+            if (other.CompareTag("Player"))
             {
                 other.GetComponent<Fighter>().EquipWeapon(weapon);
                 StartCoroutine(HideForSeconds(respawntime));
@@ -32,6 +32,7 @@ namespace RPG.Combat
 
             foreach (Transform child in transform)
             {
+                if (child.childCount == 0) continue;
                 child.GetChild(0).gameObject.SetActive(shouldShow);
             }
         }
