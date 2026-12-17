@@ -1,6 +1,5 @@
 using Newtonsoft.Json.Linq;
 
-using RPG.Attribues;
 using RPG.Core;
 using RPG.Saving;
 using RPG.Stats;
@@ -16,13 +15,16 @@ namespace RPG.Attributes
     {
         private static readonly int DieHash = Animator.StringToHash("die");
 
-        [SerializeField] float healthPoints = 100f;
+        float healthPoints = -1f;
 
         bool isDead = false;
 
         private void Start()
         {
-            healthPoints = GetComponent<BaseStats>().GetStat(Stat.Health);
+            if (healthPoints < 0)
+            {
+                healthPoints = GetComponent<BaseStats>().GetStat(Stat.Health);
+            }
         }
 
         public bool IsDead()
