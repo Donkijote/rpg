@@ -1,6 +1,7 @@
 using RPG.Attributes;
 using RPG.Combat;
 using RPG.Movement;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,15 +15,15 @@ namespace RPG.Control
 
         Health health;
 
-        private void Start()
+        private void Awake()
         {
             health = GetComponent<Health>();
         }
 
         private void Update()
         {
-            if(health.IsDead()) return;
-            if(IntereactWithCombat()) return; 
+            if (health.IsDead()) return;
+            if (IntereactWithCombat()) return;
             if (InteractWithMovement()) return;
         }
 
@@ -46,7 +47,7 @@ namespace RPG.Control
         private bool InteractWithMovement()
         {
             if (Physics.Raycast(GetRay(), out RaycastHit hit))
-            {                
+            {
 
                 if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.leftButton.isPressed)
                 {
@@ -55,7 +56,7 @@ namespace RPG.Control
                 return true;
             }
             return false;
-        }    
+        }
 
         private static Ray GetRay()
         {

@@ -21,9 +21,9 @@ namespace RPG.SceneManagement
 
         IEnumerator LoadLastScene()
         {
+            yield return GetComponent<JsonSavingSystem>().LoadLastScene(defaultSaveFile);
             Fader fader = GetComponent<Fader>();
             yield return fader.FadeOut(0.2f);
-            yield return GetComponent<JsonSavingSystem>().LoadLastScene(defaultSaveFile);
             yield return fader.FadeIn(fadeInTime);
         }
 

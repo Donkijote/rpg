@@ -2,6 +2,7 @@ using RPG.Attributes;
 using RPG.Combat;
 using RPG.Core;
 using RPG.Movement;
+
 using UnityEngine;
 
 namespace RPG.Control
@@ -30,12 +31,16 @@ namespace RPG.Control
         float timeSinceArrivedAtWaypoint = Mathf.Infinity;
         int currentWaypointIndex = 0;
 
-        private void Start()
+        private void Awake()
         {
             fighter = GetComponent<Fighter>();
             player = GameObject.FindWithTag("Player");
             health = GetComponent<Health>();
             mover = GetComponent<Mover>();
+        }
+
+        private void Start()
+        {
             guardPosition = transform.position;
         }
 
@@ -61,7 +66,7 @@ namespace RPG.Control
 
         private void AttackBehaviour()
         {
-            timeSinceLastSawPlayer = 0;            
+            timeSinceLastSawPlayer = 0;
             fighter.Attack(player);
         }
 
@@ -73,11 +78,11 @@ namespace RPG.Control
 
         private void PatrolBehaviour()
         {
-            Vector3 nextPosition = guardPosition;            
+            Vector3 nextPosition = guardPosition;
 
             if (patrolPath != null)
             {
-                if(AtWaypoint())
+                if (AtWaypoint())
                 {
                     timeSinceArrivedAtWaypoint = 0;
                     CycleWaypoint();
@@ -87,8 +92,8 @@ namespace RPG.Control
 
             if (timeSinceArrivedAtWaypoint > waypointDwellTime)
             {
-                mover.StartMoveAction(nextPosition, patrolSpeedFraction);                
-            }            
+                mover.StartMoveAction(nextPosition, patrolSpeedFraction);
+            }
         }
 
         private Vector3 GetCurrentWaypoint()
@@ -108,7 +113,7 @@ namespace RPG.Control
         }
 
         private bool IsInAttackRange()
-        {                    
+        {
             return Vector3.Distance(player.transform.position, transform.position) < chaseDistance;
         }
 

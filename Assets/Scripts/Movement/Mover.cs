@@ -1,7 +1,9 @@
 using Newtonsoft.Json.Linq;
+
 using RPG.Attributes;
 using RPG.Core;
 using RPG.Saving;
+
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -20,7 +22,7 @@ namespace RPG.Movement
         NavMeshAgent navMeshAgent;
         Health health;
 
-        private void Start()
+        private void Awake()
         {
             navMeshAgent = GetComponent<NavMeshAgent>();
             health = GetComponent<Health>();
@@ -47,7 +49,7 @@ namespace RPG.Movement
 
         public void Cancel()
         {
-            navMeshAgent.isStopped = true;            
+            navMeshAgent.isStopped = true;
         }
 
 
