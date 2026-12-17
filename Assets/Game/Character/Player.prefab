@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 32825502729543581, guid: f52b725911799da4688f3b054a5c839b, type: 3}
     - target: {fileID: 3657845222672503154, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: cursorMappings.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3657845222672503154, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: cursorMappings.Array.data[1].type
@@ -33,17 +33,25 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3657845222672503154, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: cursorMappings.Array.data[3].type
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3657845222672503154, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: cursorMappings.Array.data[0].texture
       value: 
       objectReference: {fileID: 2800000, guid: 21628736160fcc9488493401da3ef621, type: 3}
     - target: {fileID: 3657845222672503154, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: cursorMappings.Array.data[1].texture
       value: 
-      objectReference: {fileID: 2800000, guid: 44a99ee545fd8ba46a452b12c1f9378b, type: 3}
+      objectReference: {fileID: 2800000, guid: 8859fce41c5d0a148ad0b7eebfca7fe9, type: 3}
     - target: {fileID: 3657845222672503154, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: cursorMappings.Array.data[2].texture
       value: 
       objectReference: {fileID: 2800000, guid: 2d18e23e3ce249b4489b8bcdd02d3f48, type: 3}
+    - target: {fileID: 3657845222672503154, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: cursorMappings.Array.data[3].texture
+      value: 
+      objectReference: {fileID: 2800000, guid: 2e71a8202d3b4a3448ec85ced5a40265, type: 3}
     - target: {fileID: 4606279254323181344, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: defaultWeapon
       value: 
