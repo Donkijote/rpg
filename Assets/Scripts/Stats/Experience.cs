@@ -1,4 +1,6 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using System;
+
+using Newtonsoft.Json.Linq;
 
 using RPG.Saving;
 
@@ -11,9 +13,12 @@ namespace RPG.Stats
 
         [SerializeField] float experiencePoints = 0;
 
+        public event Action OnExperienceGained;
+
         public void GainExperience(float experience)
         {
             experiencePoints += experience;
+            OnExperienceGained();
         }
 
         public float GetExperiencePoints() { return experiencePoints; }
