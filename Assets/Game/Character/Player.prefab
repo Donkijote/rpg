@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: characterClass
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 151506008018535433, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: levelUpParticleEffect
+      value: 
+      objectReference: {fileID: 32825502729543581, guid: f52b725911799da4688f3b054a5c839b, type: 3}
     - target: {fileID: 4606279254323181344, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: defaultWeapon
       value: 
@@ -67,10 +71,6 @@ PrefabInstance:
     - target: {fileID: 5438816125113432786, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 8867835179348287809, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
-      propertyPath: uniqueIdentifier
-      value: 61f0a841-3e4c-4022-90f7-8e3b3ef2da1b
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

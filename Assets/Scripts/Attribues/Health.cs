@@ -15,12 +15,15 @@ namespace RPG.Attributes
     {
         private static readonly int DieHash = Animator.StringToHash("die");
 
+        [SerializeField] float regeneratePercentage = 70;
+
         float healthPoints = -1f;
 
         bool isDead = false;
 
         private void Start()
         {
+            GetComponent<BaseStats>().OnLevelUp += RegenerateHealth;
             if (healthPoints < 0)
             {
                 healthPoints = GetComponent<BaseStats>().GetStat(Stat.Health);
@@ -63,6 +66,13 @@ namespace RPG.Attributes
             if (experience == null) return;
 
             experience.GainExperience(GetComponent<BaseStats>().GetStat(Stat.ExperienceRewatd));
+        }
+
+        private void RegenerateHealth()
+        {
+            float regeneratedHealthPoints = GetComponent<BaseStats>().GetStat(Stat.Health) * (regeneratePercentage / 100);
+            healthPoints = Mathf.Max(healthPoints, regeneratedHealthPoints);
+
         }
 
 
