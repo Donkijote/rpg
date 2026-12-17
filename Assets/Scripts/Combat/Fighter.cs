@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 using Newtonsoft.Json.Linq;
 
 using RPG.Attributes;
@@ -13,7 +15,7 @@ namespace RPG.Combat
     [RequireComponent(typeof(Mover))]
     [RequireComponent(typeof(ActionScheduler))]
     [RequireComponent(typeof(Animator))]
-    public class Fighter : MonoBehaviour, IAction, IJsonSavable
+    public class Fighter : MonoBehaviour, IAction, IJsonSavable, IModifierProvider
     {
         private static readonly int StopAttackHash = Animator.StringToHash("stopAttack");
         private static readonly int AttackHash = Animator.StringToHash("attack");
@@ -142,6 +144,14 @@ namespace RPG.Combat
             animator.SetTrigger(StopAttackHash);
             target = null;
             mover.Cancel();
+        }
+
+        public IEnumerable<float> GetAdditiveModifier(Stat stat)
+        {
+            if (stat == Stat.Damage)
+            {
+                yield return currentWeapon.GetWeaponDamage();
+            }
         }
 
         public JToken CaptureAsJToken()
