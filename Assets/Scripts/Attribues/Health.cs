@@ -1,3 +1,5 @@
+using GameDevTV.Utils;
+
 using Newtonsoft.Json.Linq;
 
 using RPG.Core;
@@ -17,16 +19,23 @@ namespace RPG.Attributes
 
         [SerializeField] float regeneratePercentage = 70;
 
-        float healthPoints = -1f;
+        LazyValue<float> healthPoints;
 
         bool isDead = false;
 
+        private void Awake()
+        {
+            healthPoints = new LazyValue<float>(GetInitialHealth);
+        }
+
+        private float GetInitialHealth()
+        {
+            return GetComponent<BaseStats>().GetStat(Stat.Health);
+        }
+
         private void Start()
         {
-            if (healthPoints < 0)
-            {
-                healthPoints = GetComponent<BaseStats>().GetStat(Stat.Health);
-            }
+            healthPoints.ForceInit();
         }
 
         private void OnEnable()
@@ -41,12 +50,12 @@ namespace RPG.Attributes
 
         public bool IsDead()
         {
-            return healthPoints <= 0;
+            return healthPoints.value <= 0;
         }
 
         public void TakeDamage(GameObject instigator, float damage)
         {
-            healthPoints = Mathf.Max(healthPoints - damage, 0);
+            healthPoints.value = Mathf.Max(healthPoints.value - damage, 0);
             if (IsDead())
             {
                 Die();
@@ -56,7 +65,7 @@ namespace RPG.Attributes
 
         public float GetHealthPoints()
         {
-            return healthPoints;
+            return healthPoints.value;
         }
 
         public float GetMaxHealthPoints()
@@ -66,7 +75,7 @@ namespace RPG.Attributes
 
         public float GetPercentage()
         {
-            return healthPoints / GetComponent<BaseStats>().GetStat(Stat.Health) * 100;
+            return healthPoints.value / GetComponent<BaseStats>().GetStat(Stat.Health) * 100;
         }
 
         private void Die()
@@ -90,19 +99,19 @@ namespace RPG.Attributes
         private void RegenerateHealth()
         {
             float regeneratedHealthPoints = GetComponent<BaseStats>().GetStat(Stat.Health) * (regeneratePercentage / 100);
-            healthPoints = Mathf.Max(healthPoints, regeneratedHealthPoints);
+            healthPoints.value = Mathf.Max(healthPoints.value, regeneratedHealthPoints);
 
         }
 
 
         public JToken CaptureAsJToken()
         {
-            return JToken.FromObject(healthPoints);
+            return JToken.FromObject(healthPoints.value);
         }
 
         public void RestoreFromJToken(JToken state)
         {
-            healthPoints = state.ToObject<float>();
+            healthPoints.value = state.ToObject<float>();
             if (IsDead())
             {
                 Die();
