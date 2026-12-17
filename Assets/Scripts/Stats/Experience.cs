@@ -4,7 +4,7 @@ using RPG.Saving;
 
 using UnityEngine;
 
-namespace RPG.Attribues
+namespace RPG.Stats
 {
     public class Experience : MonoBehaviour, IJsonSavable
     {
