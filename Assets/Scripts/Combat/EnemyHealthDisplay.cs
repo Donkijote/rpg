@@ -1,5 +1,7 @@
 ﻿using System;
 
+using RPG.Attributes;
+
 using TMPro;
 
 using UnityEngine;
@@ -24,7 +26,8 @@ namespace RPG.Combat
             }
             else
             {
-                GetComponent<TextMeshProUGUI>().text = String.Format("{0:0}%", fighter.GetTarget().GetPercentage());
+                Health fighterTarget = fighter.GetTarget();
+                GetComponent<TextMeshProUGUI>().text = String.Format("{0:0}/{1:0}", fighterTarget.GetHealthPoints(), fighterTarget.GetMaxHealthPoints());
             }
         }
     }

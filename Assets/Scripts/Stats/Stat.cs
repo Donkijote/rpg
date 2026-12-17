@@ -4,6 +4,7 @@
     {
         Health,
         ExperienceRewatd,
-        ExperienceToLevelUp
+        ExperienceToLevelUp,
+        Damage
     }
 }
