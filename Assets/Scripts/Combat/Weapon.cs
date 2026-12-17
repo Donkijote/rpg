@@ -12,6 +12,7 @@ namespace RPG.Combat
         [SerializeField] Projectile projectile = null;
         [SerializeField] float weaponRange = 2f;
         [SerializeField] float weaponDamage = 10f;
+        [SerializeField] float weaponPercentageBonus = 0f;
         [SerializeField] bool isRightHanded = true;
 
         const string weaponName = "Weapon";
@@ -75,6 +76,11 @@ namespace RPG.Combat
         public float GetWeaponRange()
         {
             return weaponRange;
+        }
+
+        public float GetPercentageBonus()
+        {
+            return weaponPercentageBonus;
         }
 
         public float GetWeaponDamage()
