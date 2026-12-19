@@ -16,14 +16,6 @@ namespace RPG.Control
 
         Health health;
 
-        enum CursorType
-        {
-            None,
-            Movement,
-            Combat,
-            UI
-        }
-
         [System.Serializable]
         struct CursorMapping
         {
@@ -48,7 +40,7 @@ namespace RPG.Control
                 return;
             }
 
-            if (IntereactWithCombat()) return;
+            if (InteractWithComponent()) return;
             if (InteractWithMovement()) return;
 
             SetCursor(CursorType.None);
@@ -64,20 +56,22 @@ namespace RPG.Control
             return false;
         }
 
-        private bool IntereactWithCombat()
+        private bool InteractWithComponent()
         {
             RaycastHit[] hits = Physics.RaycastAll(GetRay());
 
             foreach (RaycastHit hit in hits)
             {
-                if (!hit.transform.TryGetComponent<CombatTarget>(out CombatTarget target)) continue;
-                if (!GetComponent<Fighter>().CanAttack(target.gameObject)) continue;
-                if (Mouse.current.leftButton.wasPressedThisFrame)
+                IRaycastable[] raycastables = hit.transform.GetComponents<IRaycastable>();
+
+                foreach (IRaycastable raycastable in raycastables)
                 {
-                    GetComponent<Fighter>().Attack(target.gameObject);
+                    if (raycastable.HandleRaycast(this))
+                    {
+                        SetCursor(raycastable.GetCursorType());
+                        return true;
+                    }
                 }
-                SetCursor(CursorType.Combat);
-                return true;
             }
             return false;
         }
