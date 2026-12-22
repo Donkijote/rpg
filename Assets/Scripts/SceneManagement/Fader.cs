@@ -6,17 +6,17 @@ namespace RPG.SceneManagement
     [RequireComponent(typeof(CanvasGroup))]
     public class Fader : MonoBehaviour
     {
-        CanvasGroup canvasGroup;
-        Coroutine currentActiveFade = null;
+        private CanvasGroup _canvasGroup;
+        private Coroutine _currentActiveFade;
 
         private void Awake()
         {
-            canvasGroup = GetComponent<CanvasGroup>();
+            _canvasGroup = GetComponent<CanvasGroup>();
         }
 
         public void FadeOutImmediate()
         {
-            canvasGroup.alpha = 1;
+            _canvasGroup.alpha = 1;
         }
 
         public Coroutine FadeOut(float time)
@@ -29,21 +29,18 @@ namespace RPG.SceneManagement
             return Fade(0, time);
         }
 
-        public Coroutine Fade(float target, float time)
+        private Coroutine Fade(float target, float time)
         {
-            if (currentActiveFade != null)
-            {
-                StopCoroutine(currentActiveFade);
-            }
-            currentActiveFade = StartCoroutine(FadeRoutine(target, time));
-            return currentActiveFade;
+            if (_currentActiveFade != null) StopCoroutine(_currentActiveFade);
+            _currentActiveFade = StartCoroutine(FadeRoutine(target, time));
+            return _currentActiveFade;
         }
 
         private IEnumerator FadeRoutine(float target, float time)
         {
-            while (!Mathf.Approximately(canvasGroup.alpha, target))
+            while (!Mathf.Approximately(_canvasGroup.alpha, target))
             {
-                canvasGroup.alpha = Mathf.MoveTowards(canvasGroup.alpha, target, Time.unscaledDeltaTime / time);
+                _canvasGroup.alpha = Mathf.MoveTowards(_canvasGroup.alpha, target, Time.unscaledDeltaTime / time);
                 yield return null;
             }
         }
