@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6581501087565361154}
   - component: {fileID: 375690893528985339}
   - component: {fileID: 1964771730377482078}
+  - component: {fileID: 5831148534849312982}
   m_Layer: 0
   m_Name: Damage
   m_TagString: Untagged
@@ -212,3 +213,15 @@ Animation:
   m_AnimatePhysics: 0
   m_UpdateMode: 0
   m_CullingType: 0
+--- !u!114 &5831148534849312982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5070647586349703446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d4c86e0107747119eea6b78c1e79b33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.UI.DamageText.DamageText

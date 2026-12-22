@@ -7,6 +7,7 @@ using RPG.Saving;
 using RPG.Stats;
 
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace RPG.Attributes
 {
@@ -18,6 +19,7 @@ namespace RPG.Attributes
         private static readonly int DieHash = Animator.StringToHash("die");
 
         [SerializeField] float regeneratePercentage = 70;
+        [SerializeField] private UnityEvent takeDame;
 
         LazyValue<float> healthPoints;
 
@@ -60,6 +62,10 @@ namespace RPG.Attributes
             {
                 Die();
                 AwardExperience(instigator);
+            }
+            else
+            {
+                takeDame?.Invoke();
             }
         }
 
