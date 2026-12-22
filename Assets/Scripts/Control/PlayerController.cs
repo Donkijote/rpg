@@ -17,6 +17,7 @@ namespace RPG.Control
     public class PlayerController : MonoBehaviour
     {
         [SerializeField] float maxNavMeshProjectionDistance = 1.0f;
+        [SerializeField] float maxPathLength = 40f;
 
         Health health;
 
@@ -122,7 +123,28 @@ namespace RPG.Control
             if (!hasCastToNavMesh) return false;
 
             target = navMeshHit.position;
+
+            NavMeshPath path = new NavMeshPath();
+            bool hasPath = NavMesh.CalculatePath(transform.position, target, NavMesh.AllAreas, path);
+            if (!hasPath) return false;
+            if (path.status != NavMeshPathStatus.PathComplete) return false;
+            if (GetPathLenght(path) > maxPathLength) return false;
+
             return true;
+        }
+
+        private float GetPathLenght(NavMeshPath path)
+        {
+            float total = 0f;
+            if (path.corners.Length < 2) return total;
+
+
+            for (int i = 0; i < path.corners.Length - 1; i++)
+            {
+                total += Vector3.Distance(path.corners[i], path.corners[i + 1]);
+            }
+
+            return total;
         }
 
         private void SetCursor(CursorType type)
