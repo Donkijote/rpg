@@ -17,6 +17,7 @@ namespace RPG.Attributes
 
         [SerializeField] private float regeneratePercentage = 70;
         [SerializeField] private UnityEvent<float> takeDame;
+        [SerializeField] private UnityEvent onDie;
 
         private LazyValue<float> healthPoints;
 
@@ -69,6 +70,7 @@ namespace RPG.Attributes
             healthPoints.value = Mathf.Max(healthPoints.value - damage, 0);
             if (IsDead())
             {
+                onDie.Invoke();
                 Die();
                 AwardExperience(instigator);
             }
