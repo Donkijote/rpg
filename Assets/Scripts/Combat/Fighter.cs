@@ -1,15 +1,11 @@
 using System.Collections.Generic;
-
 using GameDevTV.Utils;
-
 using Newtonsoft.Json.Linq;
-
 using RPG.Attributes;
 using RPG.Core;
 using RPG.Movement;
 using RPG.Saving;
 using RPG.Stats;
-
 using UnityEngine;
 
 namespace RPG.Combat
@@ -22,39 +18,35 @@ namespace RPG.Combat
         private static readonly int StopAttackHash = Animator.StringToHash("stopAttack");
         private static readonly int AttackHash = Animator.StringToHash("attack");
 
-        [SerializeField] float timeBetweenAttacks = 1f;
-        [SerializeField] Transform rightHandTransform = null;
-        [SerializeField] Transform leftHandTransform = null;
-        [SerializeField] Weapon defaultWeapon = null;
+        [SerializeField] private float timeBetweenAttacks = 1f;
+        [SerializeField] private Transform rightHandTransform;
+        [SerializeField] private Transform leftHandTransform;
+        [SerializeField] private WeaponConfig defaultWeapon;
+        private LazyValue<Weapon> _currentWeapon;
+        private WeaponConfig _currentWeaponConfig;
 
-        Health target;
-        Mover mover;
-        Animator animator;
-        LazyValue<Weapon> currentWeapon;
+        private float _timeSinceLastAttack = Mathf.Infinity;
+        private Animator animator;
+        private Mover mover;
 
-        float timeSinceLastAttack = Mathf.Infinity;
+        private Health target;
 
         private void Awake()
         {
             mover = GetComponent<Mover>();
             animator = GetComponent<Animator>();
-            currentWeapon = new LazyValue<Weapon>(SetupDefaultWeapon);
-        }
-
-        private Weapon SetupDefaultWeapon()
-        {
-            AttachWeapon(defaultWeapon);
-            return defaultWeapon;
+            _currentWeaponConfig = defaultWeapon;
+            _currentWeapon = new LazyValue<Weapon>(SetupDefaultWeapon);
         }
 
         private void Start()
         {
-            currentWeapon.ForceInit();
+            _currentWeapon.ForceInit();
         }
 
         private void Update()
         {
-            timeSinceLastAttack += Time.deltaTime;
+            _timeSinceLastAttack += Time.deltaTime;
 
             if (target == null) return;
             if (target.IsDead())
@@ -74,27 +66,71 @@ namespace RPG.Combat
             }
         }
 
+        public void Cancel()
+        {
+            animator.ResetTrigger(AttackHash);
+            animator.SetTrigger(StopAttackHash);
+            target = null;
+            mover.Cancel();
+        }
+
+        public JToken CaptureAsJToken()
+        {
+            return _currentWeaponConfig == null ? JValue.CreateNull() : JToken.FromObject(_currentWeaponConfig.name);
+        }
+
+        public void RestoreFromJToken(JToken state)
+        {
+            var weaponName = state == null || state.Type == JTokenType.Null ? null : state.ToObject<string>();
+
+            var weaponConfig = string.IsNullOrEmpty(weaponName) ? null : Resources.Load<WeaponConfig>(weaponName);
+            if (weaponConfig == null)
+            {
+                Debug.LogWarning(
+                    $"Could not restore weapon '{weaponName}' from Resources; using the character's default weapon.",
+                    this);
+                weaponConfig = defaultWeapon;
+            }
+
+            EquipWeapon(weaponConfig);
+        }
+
+        public IEnumerable<float> GetAdditiveModifiers(Stat stat)
+        {
+            if (stat == Stat.Damage) yield return _currentWeaponConfig.GetWeaponDamage();
+        }
+
+        public IEnumerable<float> GetPercentageModifiers(Stat stat)
+        {
+            if (stat == Stat.Damage) yield return _currentWeaponConfig.GetPercentageBonus();
+        }
+
+        private Weapon SetupDefaultWeapon()
+        {
+            return AttachWeapon(defaultWeapon);
+        }
+
         private void AttackBehaviour()
         {
             transform.LookAt(target.transform);
 
-            if (timeSinceLastAttack > timeBetweenAttacks)
+            if (_timeSinceLastAttack > timeBetweenAttacks)
             {
                 animator.ResetTrigger(StopAttackHash);
                 animator.SetTrigger(AttackHash);
-                timeSinceLastAttack = 0;
+                _timeSinceLastAttack = 0;
             }
         }
 
-        public void EquipWeapon(Weapon weapon)
+        public void EquipWeapon(WeaponConfig weaponConfig)
         {
-            currentWeapon.value = weapon;
-            AttachWeapon(weapon);
+            _currentWeaponConfig = weaponConfig;
+            _currentWeapon.value = AttachWeapon(weaponConfig);
         }
 
-        private void AttachWeapon(Weapon weapon)
+        private Weapon AttachWeapon(WeaponConfig weaponConfig)
         {
-            weapon.Spawn(rightHandTransform, leftHandTransform, animator);
+            return weaponConfig.Spawn(rightHandTransform, leftHandTransform, animator);
         }
 
         public Health GetTarget()
@@ -102,9 +138,9 @@ namespace RPG.Combat
             return target;
         }
 
-        public Weapon GetCurrentWeapon()
+        public WeaponConfig GetCurrentWeapon()
         {
-            return currentWeapon.value;
+            return _currentWeaponConfig;
         }
 
         // Animation Event
@@ -112,17 +148,17 @@ namespace RPG.Combat
         {
             if (target == null) return;
 
-            if (currentWeapon == null) return;
+            if (_currentWeaponConfig == null) return;
 
-            float damage = GetComponent<BaseStats>().GetStat(Stat.Damage);
-            if (currentWeapon.value.HasProjectile())
-            {
-                currentWeapon.value.LaunchProjectile(rightHandTransform, leftHandTransform, target, gameObject, damage);
-            }
+            var damage = GetComponent<BaseStats>().GetStat(Stat.Damage);
+
+            if (_currentWeapon.value != null) _currentWeapon.value.OnHit();
+
+            if (_currentWeaponConfig.HasProjectile())
+                _currentWeaponConfig.LaunchProjectile(rightHandTransform, leftHandTransform, target, gameObject,
+                    damage);
             else
-            {
                 target.TakeDamage(gameObject, damage);
-            }
         }
 
         private void Shoot()
@@ -132,7 +168,9 @@ namespace RPG.Combat
 
         private bool GetIsInRage()
         {
-            return currentWeapon != null && target != null && Vector3.Distance(transform.position, target.transform.position) < currentWeapon.value.GetWeaponRange();
+            return _currentWeaponConfig != null && target != null &&
+                   Vector3.Distance(transform.position, target.transform.position) <
+                   _currentWeaponConfig.GetWeaponRange();
         }
 
         public void Attack(GameObject combatTarget)
@@ -144,51 +182,8 @@ namespace RPG.Combat
         public bool CanAttack(GameObject combatTarget)
         {
             if (combatTarget == null) return false;
-            Health targetToTest = combatTarget.GetComponent<Health>();
+            var targetToTest = combatTarget.GetComponent<Health>();
             return targetToTest != null && !targetToTest.IsDead();
         }
-
-        public void Cancel()
-        {
-            animator.ResetTrigger(AttackHash);
-            animator.SetTrigger(StopAttackHash);
-            target = null;
-            mover.Cancel();
-        }
-
-        public IEnumerable<float> GetAdditiveModifiers(Stat stat)
-        {
-            if (stat == Stat.Damage)
-            {
-                yield return currentWeapon.value.GetWeaponDamage();
-            }
-        }
-
-        public IEnumerable<float> GetPercentageModifiers(Stat stat)
-        {
-            if (stat == Stat.Damage)
-            {
-                yield return currentWeapon.value.GetPercentageBonus();
-            }
-        }
-
-        public JToken CaptureAsJToken()
-        {
-            return currentWeapon == null ? JValue.CreateNull() : JToken.FromObject(currentWeapon.value.name);
-        }
-
-        public void RestoreFromJToken(JToken state)
-        {
-            string weaponName = state == null || state.Type == JTokenType.Null ? null : state.ToObject<string>();
-
-            Weapon weapon = string.IsNullOrEmpty(weaponName) ? null : Resources.Load<Weapon>(weaponName);
-            if (weapon == null)
-            {
-                Debug.LogWarning($"Could not restore weapon '{weaponName}' from Resources; using the character's default weapon.", this);
-                weapon = defaultWeapon;
-            }
-            EquipWeapon(weapon);
-        }
     }
-
 }

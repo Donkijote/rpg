@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Unarmed
   m_EditorClassIdentifier: Assembly-CSharp::RPG.Combat.Weapon
   animatorOverride: {fileID: 0}
-  equippedPrefab: {fileID: 0}
+  equippedPrefab: {fileID: -1713033391404614697, guid: 8bd15ed8c29190846a6f9bf1378a9bab, type: 3}
   projectile: {fileID: 0}
   weaponRange: 2
   weaponDamage: 0
