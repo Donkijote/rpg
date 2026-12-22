@@ -19,7 +19,7 @@ namespace RPG.Attributes
         private static readonly int DieHash = Animator.StringToHash("die");
 
         [SerializeField] float regeneratePercentage = 70;
-        [SerializeField] private UnityEvent takeDame;
+        [SerializeField] private UnityEvent<float> takeDame;
 
         LazyValue<float> healthPoints;
 
@@ -65,7 +65,7 @@ namespace RPG.Attributes
             }
             else
             {
-                takeDame?.Invoke();
+                takeDame?.Invoke(damage);
             }
         }
 

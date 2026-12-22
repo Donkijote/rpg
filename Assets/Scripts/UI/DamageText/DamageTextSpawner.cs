@@ -4,11 +4,12 @@ namespace RPG.UI.DamageText
 {
     public class DamageTextSpawner : MonoBehaviour
     {
-        [SerializeField] public DamageText damageTextPrefab = null;
-        
+        [SerializeField] public DamageText damageTextPrefab;
+
         public void SpawnText(float damageAmount)
         {
-            DamageText instance = Instantiate<DamageText>(damageTextPrefab, transform);
+            var instance = Instantiate(damageTextPrefab, transform);
+            instance.SetValue(damageAmount);
         }
     }
 }
