@@ -22,19 +22,19 @@ namespace RPG.Combat
         [SerializeField] private Transform rightHandTransform;
         [SerializeField] private Transform leftHandTransform;
         [SerializeField] private WeaponConfig defaultWeapon;
+        private Animator _animator;
         private LazyValue<Weapon> _currentWeapon;
         private WeaponConfig _currentWeaponConfig;
+        private Mover _mover;
+
+        private Health _target;
 
         private float _timeSinceLastAttack = Mathf.Infinity;
-        private Animator animator;
-        private Mover mover;
-
-        private Health target;
 
         private void Awake()
         {
-            mover = GetComponent<Mover>();
-            animator = GetComponent<Animator>();
+            _mover = GetComponent<Mover>();
+            _animator = GetComponent<Animator>();
             _currentWeaponConfig = defaultWeapon;
             _currentWeapon = new LazyValue<Weapon>(SetupDefaultWeapon);
         }
@@ -48,35 +48,35 @@ namespace RPG.Combat
         {
             _timeSinceLastAttack += Time.deltaTime;
 
-            if (target == null) return;
-            if (target.IsDead())
+            if (!_target) return;
+            if (_target.IsDead())
             {
-                target = null;
+                _target = null;
                 return;
             }
 
-            if (!GetIsInRage())
+            if (!GetIsInRage(_target.transform))
             {
-                mover.MoveTo(target.transform.position, 1f);
+                _mover.MoveTo(_target.transform.position, 1f);
             }
             else
             {
-                mover.Cancel();
+                _mover.Cancel();
                 AttackBehaviour();
             }
         }
 
         public void Cancel()
         {
-            animator.ResetTrigger(AttackHash);
-            animator.SetTrigger(StopAttackHash);
-            target = null;
-            mover.Cancel();
+            _animator.ResetTrigger(AttackHash);
+            _animator.SetTrigger(StopAttackHash);
+            _target = null;
+            _mover.Cancel();
         }
 
         public JToken CaptureAsJToken()
         {
-            return _currentWeaponConfig == null ? JValue.CreateNull() : JToken.FromObject(_currentWeaponConfig.name);
+            return !_currentWeaponConfig ? JValue.CreateNull() : JToken.FromObject(_currentWeaponConfig.name);
         }
 
         public void RestoreFromJToken(JToken state)
@@ -84,7 +84,7 @@ namespace RPG.Combat
             var weaponName = state == null || state.Type == JTokenType.Null ? null : state.ToObject<string>();
 
             var weaponConfig = string.IsNullOrEmpty(weaponName) ? null : Resources.Load<WeaponConfig>(weaponName);
-            if (weaponConfig == null)
+            if (!weaponConfig)
             {
                 Debug.LogWarning(
                     $"Could not restore weapon '{weaponName}' from Resources; using the character's default weapon.",
@@ -112,12 +112,12 @@ namespace RPG.Combat
 
         private void AttackBehaviour()
         {
-            transform.LookAt(target.transform);
+            transform.LookAt(_target.transform);
 
             if (_timeSinceLastAttack > timeBetweenAttacks)
             {
-                animator.ResetTrigger(StopAttackHash);
-                animator.SetTrigger(AttackHash);
+                _animator.ResetTrigger(StopAttackHash);
+                _animator.SetTrigger(AttackHash);
                 _timeSinceLastAttack = 0;
             }
         }
@@ -130,12 +130,12 @@ namespace RPG.Combat
 
         private Weapon AttachWeapon(WeaponConfig weaponConfig)
         {
-            return weaponConfig.Spawn(rightHandTransform, leftHandTransform, animator);
+            return weaponConfig.Spawn(rightHandTransform, leftHandTransform, _animator);
         }
 
         public Health GetTarget()
         {
-            return target;
+            return _target;
         }
 
         public WeaponConfig GetCurrentWeapon()
@@ -146,7 +146,7 @@ namespace RPG.Combat
         // Animation Event
         private void Hit()
         {
-            if (target == null) return;
+            if (_target == null) return;
 
             if (_currentWeaponConfig == null) return;
 
@@ -155,10 +155,10 @@ namespace RPG.Combat
             if (_currentWeapon.value != null) _currentWeapon.value.OnHit();
 
             if (_currentWeaponConfig.HasProjectile())
-                _currentWeaponConfig.LaunchProjectile(rightHandTransform, leftHandTransform, target, gameObject,
+                _currentWeaponConfig.LaunchProjectile(rightHandTransform, leftHandTransform, _target, gameObject,
                     damage);
             else
-                target.TakeDamage(gameObject, damage);
+                _target.TakeDamage(gameObject, damage);
         }
 
         private void Shoot()
@@ -166,25 +166,26 @@ namespace RPG.Combat
             Hit();
         }
 
-        private bool GetIsInRage()
+        private bool GetIsInRage(Transform targetTransform)
         {
-            return _currentWeaponConfig != null && target != null &&
-                   Vector3.Distance(transform.position, target.transform.position) <
+            return _currentWeaponConfig && targetTransform &&
+                   Vector3.Distance(transform.position, targetTransform.position) <
                    _currentWeaponConfig.GetWeaponRange();
         }
 
         public void Attack(GameObject combatTarget)
         {
             GetComponent<ActionScheduler>().StartAction(this);
-            target = combatTarget.GetComponent<Health>();
+            _target = combatTarget.GetComponent<Health>();
         }
 
         public bool CanAttack(GameObject combatTarget)
         {
-            if (combatTarget == null) return false;
-            if (!GetComponent<Mover>().CanMoveTo(combatTarget.transform.position)) return false;
+            if (!combatTarget) return false;
+            if (!GetComponent<Mover>().CanMoveTo(combatTarget.transform.position) &&
+                !GetIsInRage(combatTarget.transform)) return false;
             var targetToTest = combatTarget.GetComponent<Health>();
-            return targetToTest != null && !targetToTest.IsDead();
+            return targetToTest && !targetToTest.IsDead();
         }
     }
 }

@@ -1,9 +1,7 @@
 using System;
-
 using RPG.Attributes;
 using RPG.Combat;
 using RPG.Movement;
-
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.EventSystems;
@@ -16,20 +14,13 @@ namespace RPG.Control
     [RequireComponent(typeof(Health))]
     public class PlayerController : MonoBehaviour
     {
-        [SerializeField] float maxNavMeshProjectionDistance = 1.0f;
-        [SerializeField] float maxPathLength = 40f;
+        [SerializeField] private float maxNavMeshProjectionDistance = 1.0f;
+        [SerializeField] private float maxPathLength = 40f;
+        [SerializeField] private float raycastRadius = 1f;
 
-        Health health;
+        [SerializeField] private CursorMapping[] cursorMappings;
 
-        [System.Serializable]
-        struct CursorMapping
-        {
-            public CursorType type;
-            public Texture2D texture;
-            public Vector2 hotspot;
-        }
-
-        [SerializeField] CursorMapping[] cursorMappings = null;
+        private Health health;
 
         private void Awake()
         {
@@ -58,37 +49,34 @@ namespace RPG.Control
                 SetCursor(CursorType.UI);
                 return true;
             }
+
             return false;
         }
 
         private bool InteractWithComponent()
         {
-            RaycastHit[] hits = RaycastAllSorted();
+            var hits = RaycastAllSorted();
 
-            foreach (RaycastHit hit in hits)
+            foreach (var hit in hits)
             {
-                IRaycastable[] raycastables = hit.transform.GetComponents<IRaycastable>();
+                var raycastables = hit.transform.GetComponents<IRaycastable>();
 
-                foreach (IRaycastable raycastable in raycastables)
-                {
+                foreach (var raycastable in raycastables)
                     if (raycastable.HandleRaycast(this))
                     {
                         SetCursor(raycastable.GetCursorType());
                         return true;
                     }
-                }
             }
+
             return false;
         }
 
         private RaycastHit[] RaycastAllSorted()
         {
-            RaycastHit[] hits = Physics.RaycastAll(GetRay());
-            float[] distances = new float[hits.Length];
-            for (int i = 0; i < hits.Length; i++)
-            {
-                distances[i] = hits[i].distance;
-            }
+            var hits = Physics.SphereCastAll(GetRay(), raycastRadius);
+            var distances = new float[hits.Length];
+            for (var i = 0; i < hits.Length; i++) distances[i] = hits[i].distance;
             Array.Sort(distances, hits);
 
             return hits;
@@ -97,18 +85,17 @@ namespace RPG.Control
         private bool InteractWithMovement()
         {
             Vector3 target;
-            bool hasHit = RaycastNavMesh(out target);
+            var hasHit = RaycastNavMesh(out target);
             if (hasHit)
             {
-                if(!GetComponent<Mover>().CanMoveTo(target)) return false;
+                if (!GetComponent<Mover>().CanMoveTo(target)) return false;
 
                 if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.leftButton.isPressed)
-                {
                     GetComponent<Mover>().StartMoveAction(target, 1f);
-                }
                 SetCursor(CursorType.Movement);
                 return true;
             }
+
             return false;
         }
 
@@ -116,11 +103,12 @@ namespace RPG.Control
         {
             target = new Vector3();
             RaycastHit hit;
-            bool hasHit = Physics.Raycast(GetRay(), out hit);
+            var hasHit = Physics.Raycast(GetRay(), out hit);
             if (!hasHit) return false;
 
             NavMeshHit navMeshHit;
-            bool hasCastToNavMesh = NavMesh.SamplePosition(hit.point, out navMeshHit, maxNavMeshProjectionDistance, NavMesh.AllAreas);
+            var hasCastToNavMesh = NavMesh.SamplePosition(hit.point, out navMeshHit, maxNavMeshProjectionDistance,
+                NavMesh.AllAreas);
             if (!hasCastToNavMesh) return false;
 
             target = navMeshHit.position;
@@ -130,19 +118,15 @@ namespace RPG.Control
 
         private void SetCursor(CursorType type)
         {
-            CursorMapping mapping = GetCursorMapping(type);
+            var mapping = GetCursorMapping(type);
             Cursor.SetCursor(mapping.texture, mapping.hotspot, CursorMode.Auto);
         }
 
         private CursorMapping GetCursorMapping(CursorType type)
         {
-            foreach (CursorMapping mapping in cursorMappings)
-            {
+            foreach (var mapping in cursorMappings)
                 if (mapping.type.Equals(type))
-                {
                     return mapping;
-                }
-            }
 
             return cursorMappings[0];
         }
@@ -150,6 +134,14 @@ namespace RPG.Control
         private static Ray GetRay()
         {
             return Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+        }
+
+        [Serializable]
+        private struct CursorMapping
+        {
+            public CursorType type;
+            public Texture2D texture;
+            public Vector2 hotspot;
         }
     }
 }

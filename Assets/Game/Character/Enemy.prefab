@@ -158,6 +158,38 @@ PrefabInstance:
       propertyPath: healthPoints
       value: 40
       objectReference: {fileID: 0}
+    - target: {fileID: 7871475877665924090, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: takeDame.m_PersistentCalls.m_Calls.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7871475877665924090, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: takeDame.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7871475877665924090, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: takeDame.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 8667499980304885654}
+    - target: {fileID: 7871475877665924090, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: takeDame.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7871475877665924090, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: takeDame.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: Aggrevate
+      objectReference: {fileID: 0}
+    - target: {fileID: 7871475877665924090, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: takeDame.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: RPG.Control.AIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7871475877665924090, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: takeDame.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_FloatArgument
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 7871475877665924090, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
+      propertyPath: takeDame.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8867835179348287809, guid: 83e25b7117ed0cf4eb94c2c9619d1f42, type: 3}
       propertyPath: uniqueIdentifier
       value: 0b82ca68-e423-495c-8ea6-5774ba6b9da2
